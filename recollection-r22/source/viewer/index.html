@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="d2-csrf" content="__D2_CSRF__">
+<title>Re:Collection D2-V0 로컬 미리보기 (게시 안 됨)</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <h1>Re:Collection 로컬 미리보기 <span class="tag">D2-V0</span></h1>
+  <p class="flags"><span class="flag">FICTIONAL SYNTHETIC / NOT HISTORICAL FACT</span> <span class="flag">DEMO_SIMULATION</span> <span class="flag">게시 안 됨 · publishable: false</span> <span class="flag">historicalTruthVerified: false</span></p>
+  <p class="small">이 화면은 이 컴퓨터(127.0.0.1)에서만 열립니다. 표시되는 모든 상태는 로컬 코드의 실제 B1→B2→B3→B4→B5.2 결과입니다. 실제 큐레이터·승인·게시는 없습니다.</p>
+</header>
+<nav class="screens" aria-label="화면">
+  <button type="button" id="nav-intake" aria-controls="screen-intake">1. 원천 자료 접수</button>
+  <button type="button" id="nav-queue" aria-controls="screen-queue">2. 큐레이터 검토 대기열</button>
+  <button type="button" id="nav-preview" aria-controls="screen-preview">3. 방문자 미리보기</button>
+  <button type="button" id="nav-change" aria-controls="screen-change">4. 증거 변경</button>
+</nav>
+<div class="statusbar">
+  <p class="small">현재 시나리오: <span id="current-scenario">없음</span></p>
+  <p id="status" role="status" aria-live="polite" aria-atomic="true" data-state="IDLE"></p>
+</div>
+<div class="layout">
+<main id="main" tabindex="-1">
+  <section id="screen-intake" aria-labelledby="h-intake" hidden>
+    <h2 id="h-intake">1. 원천 자료 접수</h2>
+    <p class="small">신뢰 픽스처에 있는 가상의 기록 두 건만 다룹니다. 업로드나 외부 소장품은 없습니다. 내용 값은 현재 권리가 허용할 때만 표시합니다.</p>
+    <div id="intake-cards" class="cards"></div>
+  </section>
+  <section id="screen-queue" aria-labelledby="h-queue" hidden>
+    <h2 id="h-queue">2. 큐레이터 검토 대기열</h2>
+    <div id="queue-body"></div>
+  </section>
+  <section id="screen-preview" aria-labelledby="h-preview" hidden>
+    <h2 id="h-preview">3. 방문자 미리보기</h2>
+    <p class="small">B5.2가 DEMO_PREVIEW를 반환한 경우에만 블록을 표시합니다. 원문 인용은 기록에 그 문장이 있다는 뜻일 뿐, 주장이 참이라는 뜻이 아닙니다. 정답이나 피드백은 없습니다.</p>
+    <div id="preview-blocks" class="blocks"></div>
+  </section>
+  <section id="screen-change" aria-labelledby="h-change" hidden>
+    <h2 id="h-change">4. 증거 변경</h2>
+    <p class="small">고정된 합성 시나리오 여섯 가지 중 하나를 고르면, 서버가 그 상태로 실제 검증 체인을 다시 실행합니다. 실제 원천 수집이 아닙니다.</p>
+    <div class="scenario-grid" role="group" aria-label="시나리오">
+      <button type="button" data-scenario="BASELINE_QUOTE" aria-pressed="false">기준: 원문 인용만</button>
+      <button type="button" data-scenario="WITH_UNREVIEWED_QUESTIONS" aria-pressed="false">검토 안 된 질문 2개 포함</button>
+      <button type="button" data-scenario="DIRECT_FIELD_CHANGE" aria-pressed="false">인용된 필드 변경 (ARC-02 serviceStatus)</button>
+      <button type="button" data-scenario="UNREFERENCED_FIELD_CHANGE" aria-pressed="false">인용 안 된 필드 변경 (ARC-02 notes)</button>
+      <button type="button" data-scenario="REVOKE_RIGHTS" aria-pressed="false">ARC-02 권리 회수</button>
+      <button type="button" data-scenario="RESTORE_RIGHTS" aria-pressed="false">ARC-02 권리 복원</button>
+    </div>
+    <div id="change-evidence"></div>
+  </section>
+</main>
+<aside class="legend" aria-labelledby="h-legend">
+  <h2 id="h-legend">상태 안내</h2>
+  <dl class="pairs">
+    <dt>DEMO_PREVIEW</dt><dd>시스템 문구와 권리가 확인된 정확한 원문 인용만 표시합니다.</dd>
+    <dt>NEEDS_REVIEW</dt><dd>사람의 검토가 필요합니다. 블록을 표시하지 않습니다.</dd>
+    <dt>BLOCKED</dt><dd>차단되었습니다. 블록을 표시하지 않습니다.</dd>
+    <dt>SOURCE_QUOTE_PRESENT</dt><dd>원문 인용 존재 · 주장 참 여부는 미검증</dd>
+  </dl>
+</aside>
+</div>
+<footer class="small">로컬 개발용 화면입니다. 공개 링크, 로그인, 승인, 게시 기능이 없습니다.</footer>
+</body>
+</html>

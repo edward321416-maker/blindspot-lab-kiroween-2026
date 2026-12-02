@@ -1,0 +1,219 @@
+{
+  "casesVersion": "d2-v0-cases-1",
+  "sourceRevision": "c02ac7caee1eb163d5ed24b108605c6bb89f5cb0",
+  "note": "24 developer integration, security, lifecycle and browser cases for the D2-V0 loopback viewer, frozen before viewer code. Separate from the 32 B5.2 cases. Not a blind or independent human evaluation. Expected B5.2 values below were observed from the actual local code at sourceRevision.",
+  "api": {
+    "apiVersion": "d2-v0-1",
+    "csp": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "csrfHeader": "X-ReCollection-CSRF",
+    "csrfMeta": "d2-csrf",
+    "maxBodyBytes": 1024,
+    "status": { "ok": 200, "badRequest": 400, "forbidden": 403, "notFound": 404, "methodNotAllowed": 405, "payloadTooLarge": 413, "unsupportedMediaType": 415, "misdirected": 421 }
+  },
+  "ui": {
+    "screens": { "intake": "원천 자료 접수", "queue": "큐레이터 검토 대기열", "preview": "방문자 미리보기", "change": "증거 변경" },
+    "quoteLabel": "원문 인용 존재 · 주장 참 여부는 미검증",
+    "statusIncludes": { "DEMO_PREVIEW": "미리보기", "NEEDS_REVIEW": "검토 필요", "BLOCKED": "차단", "LOADING": "불러오는 중", "CLIENT_REJECTED": "표시 거부" },
+    "forbiddenButtonWords": ["승인", "게시하기", "Approve", "Publish"]
+  },
+  "cases": [
+    {
+      "id": "T01", "group": "T", "layer": "node+browser",
+      "title": "BASELINE_QUOTE renders the 11 actual B5.2 blocks",
+      "expect": { "scenarioId": "BASELINE_QUOTE", "http": 200, "kind": "DEMO_PREVIEW", "blocks": 11,
+        "blockKinds": ["notice", "notice", "step", "step", "heading", "source-quote", "source-quote", "step", "heading", "comparison-row", "comparison-row"],
+        "pending": [], "codes": [], "b2Verdict": "VALID",
+        "b5OutputDigest": "3a7b12299551e6e4de975a7d3b7223a9433b0a406304b4f1a1807f4969f7b4c8",
+        "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+        "snapshotSha256": "f7257fffe5b4b44cba90db03b0e26c7bf607a56e6e5a66100d74680bdbd325db",
+        "b4RecordSha256": "bbf2d683a297b37e80ff799773930243fe79826f61d2a9204eabbbf0458bb9e7",
+        "browserRenderedBlocks": 11, "browserQuoteLabels": 4 }
+    },
+    {
+      "id": "T02", "group": "T", "layer": "node+browser",
+      "title": "WITH_UNREVIEWED_QUESTIONS is NEEDS_REVIEW with zero blocks and six pending sinks",
+      "expect": { "scenarioId": "WITH_UNREVIEWED_QUESTIONS", "http": 200, "kind": "NEEDS_REVIEW", "blocks": 0,
+        "pending": ["/claims/6/statement", "/claims/7/statement", "/graph/nodes/2/params/questions/0/text", "/graph/nodes/2/params/questions/1/text",
+          "/graph/nodes/2/params/suggestedEvidence/0", "/graph/nodes/2/params/suggestedEvidence/1"],
+        "codes": ["DEPENDENCY_CLOSURE_UNPROVEN", "UNREVIEWED_MODEL_TEXT"], "b2Verdict": "VALID",
+        "b5OutputDigest": "bfb7faf466ce2c2c44f3dd3f8df897dbd43fb83fe452a14386b00956e7afe783",
+        "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+        "b4RecordSha256": "d73761ef304c6ea7d724ce832e4421acf877c8b54490f098c186329fae5929f3",
+        "browserRenderedBlocks": 0,
+        "domExcludes": ["What does the plan record about the status of the tram line?", "Does the ledger record any tram service on the harbour line?",
+          "Council meeting minutes", "Tram company timetable", "The two records do not state whether the tram line was built.",
+          "The ledger does not record whether any tram service ran."] }
+    },
+    {
+      "id": "T03", "group": "T", "layer": "node+browser",
+      "title": "DIRECT_FIELD_CHANGE is BLOCKED and leaves no stale text",
+      "expect": { "scenarioId": "DIRECT_FIELD_CHANGE", "http": 200, "kind": "BLOCKED", "blocks": 0, "pending": [],
+        "codes": ["VALIDATION_NOT_VALID"], "b2Verdict": "NEEDS_MORE_EVIDENCE",
+        "b5OutputDigest": "ac9668c39be5f936c7aa2f46b8da314897f1f5b9841cbb030a500a026b8c02af",
+        "sourceDigest": "90037af16d796093495f6f4a726ab3228f66bb554b0553a970c96238f628667e",
+        "snapshotSha256": "9665ef64a317064a9d25a2c1c6339552b0b9da8fb3c9314d4228078b759459d3",
+        "b4RecordSha256": "77a73ffc838c572e0ac855d0c95482fbc2fde287d61bea6e79f58b5805833080",
+        "browserRenderedBlocks": 0, "previewExcludesBaselineDisplay": true, "domExcludes": ["NOT_RECORDED"] }
+    },
+    {
+      "id": "T04", "group": "T", "layer": "node+browser",
+      "title": "UNREFERENCED_FIELD_CHANGE is NEEDS_REVIEW for the whole experience, no stale text",
+      "expect": { "scenarioId": "UNREFERENCED_FIELD_CHANGE", "http": 200, "kind": "NEEDS_REVIEW", "blocks": 0, "pending": [],
+        "codes": ["DEPENDENCY_CLOSURE_UNPROVEN", "SOURCE_CHANGED_SINCE_BASELINE"], "b2Verdict": "VALID",
+        "b5OutputDigest": "6de5c4deead4948b97474ef624c6535d822d5638c9931bb4e881d234904fe1aa",
+        "sourceDigest": "42238e3f8a4e8c9f3237dc8e5a353e839c99e8ce5099bc32d29f8667df684588",
+        "snapshotSha256": "195accdf65ff62597d46f3d35479719c0db3e13eb339b58fa8b472a1cee636a9",
+        "b4RecordSha256": "f477e791a9ff9767e3b63ba9cb301604a984bfeb69d98ea73f0f1e66383fd9b7",
+        "browserRenderedBlocks": 0, "previewExcludesBaselineDisplay": true }
+    },
+    {
+      "id": "T05", "group": "T", "layer": "node+browser",
+      "title": "REVOKE_RIGHTS is BLOCKED and no quote or media of the revoked record is left anywhere",
+      "expect": { "scenarioId": "REVOKE_RIGHTS", "http": 200, "kind": "BLOCKED", "blocks": 0, "pending": [],
+        "codes": ["RIGHTS_REVOKED"], "b2Verdict": "VALID",
+        "b5OutputDigest": "098edc5bf2d9521fd71bb3273d183ce431691969426d89ec6fd0cf3643029189",
+        "sourceDigest": "73efb3e6de4d58f6e049baf01d2e3344b6b9e564c7dddb631a04561eef9a94f1",
+        "b4RecordSha256": "8ccc6b9e9e095edd689acf2bf7922ec561b17b4233d3476c5dbe132075e123c4",
+        "browserRenderedBlocks": 0,
+        "domExcludes": ["ARC-02 Harbour Works Ledger (fictional)", "A fictional ledger page that lists harbour expenses.", "NOT_RECORDED", "It records no tram service."],
+        "noMediaElements": true }
+    },
+    {
+      "id": "T06", "group": "T", "layer": "node+browser",
+      "title": "RESTORE_RIGHTS stays NEEDS_REVIEW with no approval control",
+      "expect": { "scenarioId": "RESTORE_RIGHTS", "http": 200, "kind": "NEEDS_REVIEW", "blocks": 0, "pending": [],
+        "codes": ["RIGHTS_RESTORED_PENDING_REVIEW"], "b2Verdict": "VALID",
+        "b5OutputDigest": "c25c7795e6870311479d9b9273419674591a0886c61f7459772b54ff475a7258",
+        "sourceDigest": "c426cc5ee932b5bf969a8640b2d5eaba20bdc9ea9640a249f456eb231f3471bd",
+        "b4RecordSha256": "83d40daf9022c659eb6af58a2e45c7ee26a2ab4efb4a165f1691c9782d384774",
+        "browserRenderedBlocks": 0, "noApprovalControl": true }
+    },
+    {
+      "id": "S01", "group": "S", "layer": "node",
+      "title": "approval or forged B5.2 status in the request is an HTTP error and never bypasses B5.2",
+      "expect": {
+        "rejectedBodies": [
+          { "scenarioId": "BASELINE_QUOTE", "approved": true },
+          { "scenarioId": "REVOKE_RIGHTS", "kind": "DEMO_PREVIEW" },
+          { "scenarioId": "REVOKE_RIGHTS", "publishable": true },
+          { "scenarioId": "RESTORE_RIGHTS", "review": { "approved": true } },
+          { "approved": true }
+        ],
+        "http": 400, "bodyHasNoBlocks": true, "afterwardsScenario": "REVOKE_RIGHTS", "afterwardsKind": "BLOCKED" }
+    },
+    {
+      "id": "S02", "group": "S", "layer": "node+browser",
+      "title": "unknown output kind, extra display field or non-string display value is rejected by the renderer before insertion",
+      "expect": { "tamper": ["UNKNOWN_BLOCK_KIND", "EXTRA_DISPLAY_FIELD", "NON_STRING_DISPLAY"], "renderedBlocks": 0, "clientState": "CLIENT_REJECTED" }
+    },
+    {
+      "id": "S03", "group": "S", "layer": "node+browser",
+      "title": "HTML/JS payload in a display string never executes and is never parsed as markup",
+      "expect": { "payload": "<img src=x onerror=\"window.__d2pwned=1\">", "renderedBlocks": 0, "clientState": "CLIENT_REJECTED",
+        "noElementsCreated": ["img", "script", "iframe"], "globalUnset": "__d2pwned",
+        "forbiddenClientApis": ["innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function", "import(", "setAttribute(\"on", "srcdoc"],
+        "htmlShellHasNoInlineScriptOrHandler": true }
+    },
+    {
+      "id": "S04", "group": "S", "layer": "node+browser",
+      "title": "URLs, images and external media are not rendered or dereferenced",
+      "expect": { "responsesContainNo": ["http://", "https://", "www.", "<img", ".png", ".jpg"],
+        "tamperDisplayUrl": "https://example.invalid/arc-02.png", "renderedBlocks": 0, "clientState": "CLIENT_REJECTED",
+        "noMediaElements": ["img", "video", "audio", "iframe", "object", "embed", "source", "picture"], "onlySameOriginRequests": true }
+    },
+    {
+      "id": "S05", "group": "S", "layer": "node+browser",
+      "title": "wrong Host, foreign or missing Origin, missing CSRF header and preflight are refused; loopback-only socket",
+      "expect": { "bindAddress": "127.0.0.1",
+        "hostRejected": ["localhost:{port}", "evil.example", "127.0.0.1:{otherPort}", "0.0.0.0:{port}"], "hostStatus": 421,
+        "originRejected": [null, "http://evil.example", "http://localhost:{port}", "null"], "originStatus": 403,
+        "csrfRejected": [null, "wrong-token"], "csrfStatus": 403,
+        "preflightStatus": 405, "noAccessControlAllowOrigin": true, "lanAddressRefused": true,
+        "browserForeignHostNotServed": ["localhost"],
+        "browserForeignHostRule": "navigating the browser to http://<host>:{port}/ never renders the app shell: HTTP 421 or a network error both count" }
+    },
+    {
+      "id": "S06", "group": "S", "layer": "node",
+      "title": "unknown scenario, extra fields, malformed, oversized and wrongly typed requests are rejected",
+      "expect": {
+        "badRequest400": ["{\"scenarioId\":\"NOT_A_SCENARIO\"}", "{\"scenarioId\":\"BASELINE_QUOTE\",\"x\":1}", "[\"BASELINE_QUOTE\"]", "\"BASELINE_QUOTE\"",
+          "{\"scenarioId\":", "{\"scenarioId\":\"BASELINE_QUOTE\",\"scenarioId\":\"REVOKE_RIGHTS\"}", "{\"scenarioId\":\"BASELINE_QUOTE\u202e\"}", "{}",
+          "{\"scenarioId\":\"BASELINE_QUOTE\",\"spec\":{}}"],
+        "oversizedBytes": 1025, "oversizedStatus": 413,
+        "wrongContentTypes": ["text/plain", null, "application/x-www-form-urlencoded"], "contentTypeStatus": 415,
+        "getPreviewStatus": 405,
+        "notFound404": ["/assets/../package.json", "/assets/%2e%2e/package.json", "/assets/app.js.map", "/unknown", "/api/preview/x", "//etc/passwd"] }
+    },
+    {
+      "id": "L01", "group": "L", "layer": "node+browser",
+      "title": "a slow earlier response never repaints after a newer BLOCKED result",
+      "expect": { "first": "BASELINE_QUOTE", "second": "REVOKE_RIGHTS", "finalKind": "BLOCKED", "finalRenderedBlocks": 0 }
+    },
+    {
+      "id": "L02", "group": "L", "layer": "node+browser",
+      "title": "previous blocks are cleared synchronously before a new request is sent",
+      "expect": { "from": "BASELINE_QUOTE", "to": "REVOKE_RIGHTS", "renderedBlocksWhilePending": 0, "statusWhilePending": "LOADING" }
+    },
+    {
+      "id": "L03", "group": "L", "layer": "node+browser",
+      "title": "no-store on every response, no cookies, no storage, no service worker",
+      "expect": { "cacheControl": "no-store", "noSetCookie": true,
+        "forbiddenClientApis": ["localStorage", "sessionStorage", "indexedDB", "serviceWorker", "caches.", "document.cookie"],
+        "browserStorageEmpty": true }
+    },
+    {
+      "id": "L04", "group": "L", "layer": "node+browser",
+      "title": "tampered digest, version, flags or rights snapshot fail closed in the server guard and the client",
+      "expect": { "guardTampers": ["OUTPUT_DIGEST", "POLICY_VERSION", "PUBLISHABLE_TRUE", "UNTRUSTED_DISPLAY_TEXT", "QUOTE_NOT_SNAPSHOT_SLICE", "REGISTER_HASH"],
+        "guardCode": "VIEWER_GUARD_FAILED", "guardKind": "BLOCKED",
+        "clientTampers": ["RESPONSE_DIGEST", "API_VERSION"], "renderedBlocks": 0, "clientState": "CLIENT_REJECTED" }
+    },
+    {
+      "id": "L05", "group": "L", "layer": "node",
+      "title": "each request re-runs the genuine B1 to B5.2 chain on the scenario's source and rights state",
+      "expect": { "deterministicRepeat": true, "matchesIndependentRecompute": true,
+        "sourceDigestDiffersFromBaseline": ["DIRECT_FIELD_CHANGE", "UNREFERENCED_FIELD_CHANGE", "REVOKE_RIGHTS", "RESTORE_RIGHTS"],
+        "startupRefusesTamperedFixture": true }
+    },
+    {
+      "id": "L06", "group": "L", "layer": "node",
+      "title": "clean shutdown, no open socket afterwards, no filesystem writes",
+      "expect": { "connectionRefusedAfterClose": true,
+        "forbiddenServerApis": ["writeFile", "appendFile", "createWriteStream", "mkdir", "rmSync", "unlink", "rename", "copyFile", "child_process", "spawn(", "exec("] }
+    },
+    {
+      "id": "U01", "group": "U", "layer": "browser",
+      "title": "320 px viewport: no horizontal overflow on any screen, readable state",
+      "expect": { "width": 320, "height": 800, "scenarios": ["BASELINE_QUOTE", "REVOKE_RIGHTS"], "maxScrollWidth": 320, "statusVisible": true }
+    },
+    {
+      "id": "U02", "group": "U", "layer": "browser",
+      "title": "390 px viewport: no horizontal overflow on any screen",
+      "expect": { "width": 390, "height": 844, "scenarios": ["BASELINE_QUOTE", "WITH_UNREVIEWED_QUESTIONS"], "maxScrollWidth": 390 }
+    },
+    {
+      "id": "U03", "group": "U", "layer": "browser",
+      "title": "desktop: four-screen navigation shows the right screen and content",
+      "expect": { "width": 1280, "height": 800, "navButtons": 4, "scenarioButtons": 6, "baselineRenderedBlocks": 11 }
+    },
+    {
+      "id": "U04", "group": "U", "layer": "browser",
+      "title": "keyboard only: every control reachable by Tab, operable by Enter, with a visible focus indicator",
+      "expect": { "reachable": ["nav:intake", "nav:queue", "nav:preview", "nav:change", "scenario:BASELINE_QUOTE", "scenario:WITH_UNREVIEWED_QUESTIONS",
+          "scenario:DIRECT_FIELD_CHANGE", "scenario:UNREFERENCED_FIELD_CHANGE", "scenario:REVOKE_RIGHTS", "scenario:RESTORE_RIGHTS"],
+        "maxTabs": 40, "procedure": "Keyboard only from page load: Tab until each nav button is focused; Enter on nav:change; Tab until each scenario button is focused; Enter on scenario:REVOKE_RIGHTS.",
+        "enterScenario": "REVOKE_RIGHTS", "enterKind": "BLOCKED", "minOutlineWidthPx": 2, "noHiddenPrimaryAction": true }
+    },
+    {
+      "id": "U05", "group": "U", "layer": "browser",
+      "title": "status changes are announced through a live region; measured semantics only, not a WCAG certification",
+      "expect": { "liveRole": "status", "ariaLive": "polite", "ariaAtomic": "true", "htmlLang": "ko", "h1Count": 1, "allButtonsNamed": true,
+        "announces": { "BLOCKED": "차단", "NEEDS_REVIEW": "검토 필요", "DEMO_PREVIEW": "미리보기" }, "axTreeHasStatusRole": true }
+    },
+    {
+      "id": "U06", "group": "U", "layer": "browser",
+      "title": "no JS exceptions, no CSP violations, no third-party or non-loopback requests",
+      "expect": { "exceptions": 0, "cspViolationsExcludingFavicon": 0, "consoleErrorsExcludingFavicon": 0, "allRequestsSameOrigin": true, "servedCspMatches": true }
+    }
+  ]
+}

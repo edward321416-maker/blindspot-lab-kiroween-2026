@@ -1,0 +1,701 @@
+{
+  "stage": "B5.1",
+  "evidenceVersion": "b5.1-1",
+  "parentCommit": "b112c6a93c715e027a8ad3155f35a667f5260396",
+  "scope": "Integrity patch for B5-05, B5-06 and B5-07 only. No output-policy, UNSAFE_TEXT, object-count or OAP change.",
+  "determinism": "No wall clock, local paths or environment data in this file. Test-run metadata is kept outside this digest.",
+  "formatVersions": {
+    "validatorVersion": "b2-1",
+    "runtimeVersion": "b3-1",
+    "b4RecordVersion": "b4-1",
+    "note": "Unchanged on purpose: outputs for every canonical JSON input are byte-identical to B5 (see b4Baseline and ADR-0006)."
+  },
+  "b4Baseline": {
+    "file": "reports/evidence/B4_INTEGRATION_EVIDENCE.json",
+    "recordedSha256": "3bcb03e5616cc8ad426389b25cd977881c43e46f3dc54537de8f7ffcd928fba3",
+    "committedSha256": "3bcb03e5616cc8ad426389b25cd977881c43e46f3dc54537de8f7ffcd928fba3",
+    "regeneratedSha256": "3bcb03e5616cc8ad426389b25cd977881c43e46f3dc54537de8f7ffcd928fba3",
+    "identical": true,
+    "differences": []
+  },
+  "summary": {
+    "scenarios": 27,
+    "pass": 27,
+    "byDefect": {
+      "B5-05": 8,
+      "B5-06": 12,
+      "B5-07": 7
+    },
+    "byKind": {
+      "COUNTEREXAMPLE": 16,
+      "POLICY": 3,
+      "CONTROL": 8
+    }
+  },
+  "residualRisks": [
+    "An in-process Proxy can still run code inside its traps while it is copied (for example, build a large ownKeys list before the size bound is checked); only the copy is trusted afterwards.",
+    "B1 validateSpecContract and validateSnapshotContract still read their argument more than once; use B2 validate() or validateText() for a binding verdict.",
+    "A well-formed SHA-256 string is a shape check, not authenticity; B3 still compares the full supplied report with its fresh one.",
+    "Copies are bounded at 262,144 values; anything larger fails closed (B3: NOT_CANONICAL, INPUT_NOT_CANONICAL or VALIDATION_MISMATCH).",
+    "B5-01, B5-02 and B5-11 (P1) are untouched: visitor-facing output, real museum data and publishing stay blocked."
+  ],
+  "entries": [
+    {
+      "id": "A01",
+      "defect": "B5-05",
+      "kind": "COUNTEREXAMPLE",
+      "title": "proxy script whose first length read says 1 but holds 200 actions",
+      "preFix": "error null, 200 steps executed",
+      "expect": {
+        "error": "STEP_LIMIT",
+        "detailLength": 200,
+        "steps": 0,
+        "trace": 0
+      },
+      "observed": {
+        "error": "STEP_LIMIT",
+        "reason": null,
+        "detailLength": 200,
+        "steps": 0,
+        "trace": 0
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "A02",
+      "defect": "B5-05",
+      "kind": "COUNTEREXAMPLE",
+      "title": "spec getter appends 120 actions to a 1-action script while B3 copies the spec",
+      "preFix": "error null, 121 steps executed",
+      "expect": {
+        "error": null,
+        "steps": 1,
+        "scriptLengthAfter": 121,
+        "firstStepEvent": "user:start"
+      },
+      "observed": {
+        "error": null,
+        "reason": null,
+        "detailLength": null,
+        "steps": 1,
+        "trace": 2,
+        "scriptLengthAfter": 121,
+        "firstStepEvent": "user:start"
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "A03",
+      "defect": "B5-05",
+      "kind": "CONTROL",
+      "title": "plain 100,000-action script is refused before any validation work",
+      "preFix": "STEP_LIMIT, length 100000, 0 steps",
+      "expect": {
+        "error": "STEP_LIMIT",
+        "detailLength": 100000,
+        "steps": 0,
+        "trace": 0
+      },
+      "observed": {
+        "error": "STEP_LIMIT",
+        "reason": null,
+        "detailLength": 100000,
+        "steps": 0,
+        "trace": 0
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "A04",
+      "defect": "B5-05",
+      "kind": "COUNTEREXAMPLE",
+      "title": "proxy script whose first length read says 1 but holds 100,000 actions",
+      "preFix": "OUTPUT_LIMIT after 1,964 executed steps (partial trace returned)",
+      "expect": {
+        "error": "STEP_LIMIT",
+        "detailLength": 100000,
+        "steps": 0,
+        "trace": 0
+      },
+      "observed": {
+        "error": "STEP_LIMIT",
+        "reason": null,
+        "detailLength": 100000,
+        "steps": 0,
+        "trace": 0
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "A05",
+      "defect": "B5-05",
+      "kind": "COUNTEREXAMPLE",
+      "title": "lying proxy at the boundary: 50 actions run, 51 actions are refused",
+      "preFix": "50: 50 steps; 51: error null, 51 steps executed",
+      "expect": {
+        "fifty": {
+          "error": null,
+          "reason": null,
+          "detailLength": null,
+          "steps": 50,
+          "trace": 51
+        },
+        "fiftyOne": {
+          "error": "STEP_LIMIT",
+          "reason": null,
+          "detailLength": 51,
+          "steps": 0,
+          "trace": 0
+        },
+        "maxSteps": 50
+      },
+      "observed": {
+        "fifty": {
+          "error": null,
+          "reason": null,
+          "detailLength": null,
+          "steps": 50,
+          "trace": 51
+        },
+        "fiftyOne": {
+          "error": "STEP_LIMIT",
+          "reason": null,
+          "detailLength": 51,
+          "steps": 0,
+          "trace": 0
+        },
+        "maxSteps": 50
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "A06",
+      "defect": "B5-05",
+      "kind": "CONTROL",
+      "title": "flip-on-read script element is read once and the first value is executed",
+      "preFix": "1 element read, user:start executed",
+      "expect": {
+        "error": null,
+        "steps": 1,
+        "elementReads": 1,
+        "firstStepEvent": "user:start"
+      },
+      "observed": {
+        "error": null,
+        "reason": null,
+        "detailLength": null,
+        "steps": 1,
+        "trace": 2,
+        "elementReads": 1,
+        "firstStepEvent": "user:start"
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "A07",
+      "defect": "B5-05",
+      "kind": "COUNTEREXAMPLE",
+      "title": "options.validation is read exactly once",
+      "preFix": "validation read twice",
+      "expect": {
+        "error": null,
+        "steps": 5,
+        "validationReads": 1
+      },
+      "observed": {
+        "error": null,
+        "steps": 5,
+        "validationReads": 1
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "A08",
+      "defect": "B5-05",
+      "kind": "COUNTEREXAMPLE",
+      "title": "proxy claiming 1,000,000 synthesized actions is refused without reading them",
+      "preFix": "OUTPUT_LIMIT after 1,964 executed steps; 1,000,000 element reads",
+      "expect": {
+        "error": "SCRIPT_INVALID",
+        "reason": "NOT_CANONICAL",
+        "steps": 0,
+        "trace": 0,
+        "indexReads": 0
+      },
+      "observed": {
+        "error": "SCRIPT_INVALID",
+        "reason": "NOT_CANONICAL",
+        "detailLength": null,
+        "steps": 0,
+        "trace": 0,
+        "indexReads": 0
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B01",
+      "defect": "B5-06",
+      "kind": "COUNTEREXAMPLE",
+      "title": "spec getter returns markup only while the spec is being hashed",
+      "preFix": "VALID with specSha256 of a document that B2 rejects (UNSAFE_TEXT)",
+      "expect": {
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "specSha256": null,
+        "paths": [
+          "/claims/0/statement"
+        ]
+      },
+      "observed": {
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "specSha256": null,
+        "paths": [
+          "/claims/0/statement"
+        ]
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B02",
+      "defect": "B5-06",
+      "kind": "COUNTEREXAMPLE",
+      "title": "snapshot getter returns fabricated content only to the locator check",
+      "preFix": "VALID, sourceBound true, quote absent from the hashed snapshot",
+      "expect": {
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "snapshotSha256": null,
+        "sourceBound": false,
+        "paths": [
+          "#snapshot/assets/0/content"
+        ]
+      },
+      "observed": {
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "snapshotSha256": null,
+        "sourceBound": false,
+        "paths": [
+          "#snapshot/assets/0/content"
+        ]
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B03",
+      "defect": "B5-06",
+      "kind": "COUNTEREXAMPLE",
+      "title": "proxy claim returns markup only while the spec is being hashed",
+      "preFix": "VALID with specSha256 of the markup document, not of the document judged",
+      "expect": {
+        "verdict": "VALID",
+        "codes": [],
+        "specHashIsJudgedDocument": true
+      },
+      "observed": {
+        "verdict": "VALID",
+        "codes": [],
+        "specHashIsJudgedDocument": true
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B04",
+      "defect": "B5-06",
+      "kind": "COUNTEREXAMPLE",
+      "title": "proxy asset reports UNKNOWN rights only while the snapshot is being hashed",
+      "preFix": "VALID, rightsCleared true, snapshotSha256 of a snapshot whose rights B2 blocks",
+      "expect": {
+        "verdict": "VALID",
+        "rightsCleared": true,
+        "snapshotHashIsJudgedSnapshot": true
+      },
+      "observed": {
+        "verdict": "VALID",
+        "rightsCleared": true,
+        "snapshotHashIsJudgedSnapshot": true
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B05",
+      "defect": "B5-06",
+      "kind": "COUNTEREXAMPLE",
+      "title": "proxy record content returns a fabricated quote only to the locator check",
+      "preFix": "VALID, sourceBound true",
+      "expect": {
+        "verdict": "NEEDS_MORE_EVIDENCE",
+        "codes": [
+          "LOCATOR_QUOTE_MISMATCH"
+        ],
+        "sourceBound": false
+      },
+      "observed": {
+        "verdict": "NEEDS_MORE_EVIDENCE",
+        "codes": [
+          "LOCATOR_QUOTE_MISMATCH"
+        ],
+        "sourceBound": false
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B06",
+      "defect": "B5-06",
+      "kind": "POLICY",
+      "title": "accessor properties are not JSON data and are refused, even when they look consistent",
+      "preFix": "VALID (the getter returned the same claim on every read)",
+      "expect": {
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "specSha256": null,
+        "paths": [
+          "/claims/0"
+        ]
+      },
+      "observed": {
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "specSha256": null,
+        "paths": [
+          "/claims/0"
+        ]
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B07",
+      "defect": "B5-06",
+      "kind": "POLICY",
+      "title": "a proxy trap that throws yields a REJECTED report instead of an exception",
+      "preFix": "validate() threw Error: boom",
+      "expect": {
+        "threw": false,
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "paths": [
+          ""
+        ]
+      },
+      "observed": {
+        "threw": false,
+        "verdict": "REJECTED",
+        "codes": [
+          "SCHEMA_INVALID"
+        ],
+        "paths": [
+          ""
+        ]
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B08",
+      "defect": "B5-06",
+      "kind": "CONTROL",
+      "title": "duplicate keys in spec text are still refused",
+      "preFix": "REJECTED DUPLICATE_KEY",
+      "expect": {
+        "verdict": "REJECTED",
+        "codes": [
+          "DUPLICATE_KEY"
+        ],
+        "reportSha256": "088b6b00d9123b3334358c444f0f575a5e3744c04bad5a6e5c548b67bd47ce8d"
+      },
+      "observed": {
+        "verdict": "REJECTED",
+        "codes": [
+          "DUPLICATE_KEY"
+        ],
+        "reportSha256": "088b6b00d9123b3334358c444f0f575a5e3744c04bad5a6e5c548b67bd47ce8d"
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B09",
+      "defect": "B5-06",
+      "kind": "CONTROL",
+      "title": "an own __proto__ key from JSON text is kept as a field (UNKNOWN_FIELD), not turned into a prototype",
+      "preFix": "REJECTED UNKNOWN_FIELD for text and parsed object alike",
+      "expect": {
+        "textCodes": [
+          "UNKNOWN_FIELD"
+        ],
+        "objectCodes": [
+          "UNKNOWN_FIELD"
+        ],
+        "sameReport": true,
+        "reportSha256": "468bdde0251f488734891fd8a2c62f04c64120928a5de6aa861b9dc01c90b944"
+      },
+      "observed": {
+        "textCodes": [
+          "UNKNOWN_FIELD"
+        ],
+        "objectCodes": [
+          "UNKNOWN_FIELD"
+        ],
+        "sameReport": true,
+        "reportSha256": "468bdde0251f488734891fd8a2c62f04c64120928a5de6aa861b9dc01c90b944"
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B10",
+      "defect": "B5-06",
+      "kind": "CONTROL",
+      "title": "a linear self-reference is still cut at depth 32 with the same report",
+      "preFix": "REJECTED BOUND_EXCEEDED and UNKNOWN_FIELD",
+      "expect": {
+        "verdict": "REJECTED",
+        "codes": [
+          "BOUND_EXCEEDED",
+          "UNKNOWN_FIELD"
+        ],
+        "reportSha256": "922996dece259d0219190715934500cb13ed7d51aeb61c692bbc5d6b5dc49aea"
+      },
+      "observed": {
+        "verdict": "REJECTED",
+        "codes": [
+          "BOUND_EXCEEDED",
+          "UNKNOWN_FIELD"
+        ],
+        "reportSha256": "922996dece259d0219190715934500cb13ed7d51aeb61c692bbc5d6b5dc49aea"
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B11",
+      "defect": "B5-06",
+      "kind": "CONTROL",
+      "title": "a 300,000-element array is refused",
+      "preFix": "REJECTED with BOUND_EXCEEDED",
+      "expect": {
+        "verdict": "REJECTED",
+        "hasBoundExceeded": true
+      },
+      "observed": {
+        "verdict": "REJECTED",
+        "hasBoundExceeded": true
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "B12",
+      "defect": "B5-06",
+      "kind": "POLICY",
+      "title": "an object with two self-references (exponential walk) is refused promptly",
+      "preFix": "not run: the B5 walk visits about 2^32 nodes on this input",
+      "expect": {
+        "verdict": "REJECTED",
+        "codes": [
+          "BOUND_EXCEEDED"
+        ],
+        "paths": [
+          ""
+        ]
+      },
+      "observed": {
+        "verdict": "REJECTED",
+        "codes": [
+          "BOUND_EXCEEDED"
+        ],
+        "paths": [
+          ""
+        ]
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "C01",
+      "defect": "B5-07",
+      "kind": "COUNTEREXAMPLE",
+      "title": "flip-on-read script element through integrate(): record hashes the executed script",
+      "preFix": "user:start executed, but inputs.scriptSha256 hashed [{node:n_info}] from a second read",
+      "expect": {
+        "stateTrace": [
+          "intro",
+          "explore"
+        ],
+        "stepCount": 1,
+        "elementReads": 1,
+        "scriptHashIsExecutedScript": true
+      },
+      "observed": {
+        "stateTrace": [
+          "intro",
+          "explore"
+        ],
+        "stepCount": 1,
+        "elementReads": 1,
+        "scriptHashIsExecutedScript": true
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "C02",
+      "defect": "B5-07",
+      "kind": "COUNTEREXAMPLE",
+      "title": "snapshot proxy trap grows the caller's script during validation",
+      "preFix": "STEP_LIMIT on the grown 121-action script; record hashed the grown script",
+      "expect": {
+        "error": null,
+        "stepCount": 1,
+        "scriptLengthAfter": 121,
+        "scriptHashIsExecutedScript": true
+      },
+      "observed": {
+        "error": null,
+        "stepCount": 1,
+        "scriptLengthAfter": 121,
+        "scriptHashIsExecutedScript": true
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "C03",
+      "defect": "B5-07",
+      "kind": "COUNTEREXAMPLE",
+      "title": "supplied report hashes must be 64 lowercase hex characters",
+      "preFix": "arbitrary strings such as 'APPROVED BY CURATOR - publish now' were copied into the record",
+      "expect": {
+        "approvedText": null,
+        "hex63": null,
+        "hex65": null,
+        "upperHex": null,
+        "nonHex": null,
+        "number": null,
+        "lowerHexKept": true,
+        "genuineKept": true
+      },
+      "observed": {
+        "approvedText": null,
+        "hex63": null,
+        "hex65": null,
+        "upperHex": null,
+        "nonHex": null,
+        "number": null,
+        "lowerHexKept": true,
+        "genuineKept": true
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "C04",
+      "defect": "B5-07",
+      "kind": "CONTROL",
+      "title": "a well-formed but wrong report hash is kept as supplied and never matches B3's fresh report",
+      "preFix": "VALIDATION_MISMATCH; supplied hash recorded",
+      "expect": {
+        "error": "RUNTIME_REFUSED_UNVALIDATED",
+        "reason": "VALIDATION_MISMATCH",
+        "supplied": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "suppliedMatchesFresh": false
+      },
+      "observed": {
+        "error": "RUNTIME_REFUSED_UNVALIDATED",
+        "reason": "VALIDATION_MISMATCH",
+        "supplied": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "suppliedMatchesFresh": false
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "C05",
+      "defect": "B5-07",
+      "kind": "CONTROL",
+      "title": "legitimate plain inputs reproduce the committed B4 record for F2-01 byte for byte",
+      "preFix": "identical",
+      "expect": {
+        "identical": true
+      },
+      "observed": {
+        "identical": true
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "C06",
+      "defect": "B5-07",
+      "kind": "COUNTEREXAMPLE",
+      "title": "integrate() reads a lying script proxy once; B3 runs exactly that copy and the record hashes it",
+      "preFix": "OUTPUT_LIMIT after 1,964 executed steps; 2,000,000 element reads; record hashed a 1,000,000-action script",
+      "expect": {
+        "executed": true,
+        "error": null,
+        "stepCount": 1,
+        "scriptHashIsExecutedScript": true,
+        "indexReads": 1
+      },
+      "observed": {
+        "executed": true,
+        "error": null,
+        "stepCount": 1,
+        "scriptHashIsExecutedScript": true,
+        "indexReads": 1
+      },
+      "result": "PASS",
+      "mismatches": []
+    },
+    {
+      "id": "C07",
+      "defect": "B5-07",
+      "kind": "COUNTEREXAMPLE",
+      "title": "integrate() with a script too large to copy records no script hash and runs nothing",
+      "preFix": "STEP_LIMIT, but the record hashed a never-executed 1,000,000-action script after 1,000,000 element reads",
+      "expect": {
+        "scriptSha256": null,
+        "executed": false,
+        "error": "STEP_LIMIT",
+        "indexReads": 0
+      },
+      "observed": {
+        "scriptSha256": null,
+        "executed": false,
+        "error": "STEP_LIMIT",
+        "indexReads": 0
+      },
+      "result": "PASS",
+      "mismatches": []
+    }
+  ]
+}

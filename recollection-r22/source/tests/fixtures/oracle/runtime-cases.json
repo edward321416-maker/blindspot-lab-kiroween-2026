@@ -1,0 +1,334 @@
+{
+  "oracleVersion": "b0-1",
+  "cases": [
+    {
+      "id": "R01",
+      "title": "two-object E2E reaches the terminal state",
+      "base": "two-object",
+      "mode": "STANDARD",
+      "script": [
+        {
+          "event": "user:start"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_enc",
+          "input": {
+            "text": "bad cafe"
+          }
+        },
+        {
+          "node": "n_cmp"
+        },
+        {
+          "node": "n_research"
+        }
+      ],
+      "expect": {
+        "stateTrace": [
+          "intro",
+          "explore",
+          "explore",
+          "encoded",
+          "compared",
+          "complete"
+        ],
+        "terminalReached": true,
+        "encoder": {
+          "node": "n_enc",
+          "input": "BAD CAFE",
+          "code": "* -*- *-* / -- -*- ** -"
+        },
+        "compareStatuses": [
+          [
+            "RECORDED",
+            "RECORDED"
+          ],
+          [
+            "RECORDED",
+            "RECORDED"
+          ],
+          [
+            "NO_CLAIM",
+            "UNKNOWN"
+          ]
+        ],
+        "infoLabels": [
+          "Recorded fact",
+          "Recorded fact",
+          "Inference",
+          "Educational model (not a historical reconstruction)"
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "title": "unsupported symbol fails deterministically without output or transition",
+      "base": "two-object",
+      "mode": "STANDARD",
+      "script": [
+        {
+          "event": "user:start"
+        },
+        {
+          "node": "n_enc",
+          "input": {
+            "text": "BAD XYZ"
+          }
+        }
+      ],
+      "expect": {
+        "stateTrace": [
+          "intro",
+          "explore",
+          "explore"
+        ],
+        "terminalReached": false,
+        "errorAtStep": {
+          "index": 1,
+          "error": "UNSUPPORTED_SYMBOL"
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "title": "scripts longer than 50 actions are refused before execution",
+      "base": "two-object",
+      "mode": "STANDARD",
+      "script": [
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        },
+        {
+          "node": "n_info"
+        }
+      ],
+      "expect": {
+        "error": "STEP_LIMIT"
+      }
+    },
+    {
+      "id": "R04",
+      "title": "one-object smoke runs only in UNIT_SMOKE mode",
+      "base": "one-object",
+      "mode": "UNIT_SMOKE",
+      "script": [
+        {
+          "event": "user:start"
+        },
+        {
+          "node": "n_enc",
+          "input": {
+            "text": "ACE"
+          }
+        }
+      ],
+      "expect": {
+        "stateTrace": [
+          "intro",
+          "explore",
+          "complete"
+        ],
+        "terminalReached": true,
+        "encoder": {
+          "node": "n_enc",
+          "input": "ACE",
+          "code": "-*- -- -"
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "title": "runtime refuses a spec whose validation does not match",
+      "base": "two-object",
+      "mode": "STANDARD",
+      "script": [
+        {
+          "event": "user:start"
+        }
+      ],
+      "validationFrom": "V04",
+      "expect": {
+        "error": "RUNTIME_REFUSED_UNVALIDATED"
+      }
+    },
+    {
+      "id": "R06",
+      "title": "input longer than maxInputLen fails with INPUT_TOO_LONG",
+      "base": "two-object",
+      "mode": "STANDARD",
+      "script": [
+        {
+          "event": "user:start"
+        },
+        {
+          "node": "n_enc",
+          "input": {
+            "text": "ABCDE FGHABCD"
+          }
+        }
+      ],
+      "expect": {
+        "stateTrace": [
+          "intro",
+          "explore",
+          "explore"
+        ],
+        "terminalReached": false,
+        "errorAtStep": {
+          "index": 1,
+          "error": "INPUT_TOO_LONG"
+        }
+      }
+    }
+  ]
+}

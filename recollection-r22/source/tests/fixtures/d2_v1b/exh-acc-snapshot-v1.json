@@ -1,0 +1,46 @@
+{
+  "snapshotVersion": "0.2",
+  "snapshotId": "snap:exh-acc-demo-v1",
+  "assets": [
+    {
+      "id": "src:exh-11",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:exh-11",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "CC0-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-19T00:00:00Z",
+      "attribution": "Fictional synthetic record authored for Re:Collection D2-V1B tests. Not a real museum object, document or historical fact.",
+      "content": {
+        "documentType": "EXHIBITION_PLAN",
+        "documentDate": "1932-04-11",
+        "title": "EXH-11 Lantern Gallery Exhibition Plan (fictional)",
+        "exhibitionStatus": "PROPOSED",
+        "objectReference": "OBJ-7731",
+        "evidenceText": "A fictional planning memo that proposes showing object OBJ-7731 in a lantern exhibition in 1932. It does not record that the exhibition opened, and it does not say who owned the object.",
+        "notes": "Fictional synthetic record. Not historical fact."
+      },
+      "sha256": "e5162ab981bc615f7cf5d90448662552e7306d17c14c082bbf7e713720706ce2"
+    },
+    {
+      "id": "src:acc-24",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:acc-24",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "CC0-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-19T00:00:00Z",
+      "attribution": "Fictional synthetic record authored for Re:Collection D2-V1B tests. Not a real museum object, document or historical fact.",
+      "content": {
+        "documentType": "ACCESSION_REGISTER",
+        "documentDate": "1935-02-03",
+        "title": "ACC-24 Accession Register Entry (fictional)",
+        "accessionStatus": "ACCESSIONED",
+        "objectReference": "OBJ-7731",
+        "evidenceText": "A fictional accession register entry that records object OBJ-7731 as accessioned in 1935. It does not mention any exhibition.",
+        "notes": "Fictional synthetic record. Not historical fact."
+      },
+      "sha256": "df8c83ecd8fe2048aa5e93d3b0b9720733ec610c094709219c8602883c8b7d3d"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "manifestVersion": "d2-v1b-frozen-1",
+  "sourceRevision": "28f4e2e246b33ed5f08226c4f0af1216ddc81cca",
+  "purpose": "D2-V1B (ADR-0012): the demo case catalog, the fictional EXH-11 / ACC-24 museum fixtures, their fixed editorial template, the ARC fixtures the catalog reuses, and the D2-V1B developer tests, frozen before any D2-V1B product code. The local server reads case fixtures only if they match this manifest. Developer-authored, not a blind evaluation.",
+  "files": {
+    "viewer/demo-cases.json": "4aaab6d351628779202719f7a4788192450430b0fa488864c2af29ffed1b3877",
+    "viewer/demo-editorial-exh-acc.json": "4944a7c8eaeab054632b642377fecea6bf555bcc3233915b52774616052844eb",
+    "tests/fixtures/d2_v1b/exh-acc-snapshot-v1.json": "1875a4c095a735126197a8676be89b567ad2736dadb68f8792ba584efb4c1d78",
+    "tests/fixtures/d2_v1b/exh-acc-register-v1.json": "cc4b4915576d3388c3f375c13953771e3504acbd7bd5bb0f75e6198abbc9b1a0",
+    "tests/fixtures/d2_v1b/exh-acc-preview.json": "ae3ebb73f7444af97a9fe228dcad197a07bdbf1c8c85bd830e59705b73c14bdb",
+    "tests/fixtures/d2_v1b/exh-acc-draft.json": "c738d25f3ad5f4e508e4abe0d27053b59d695c5bb8dfbee6c4028581ceb44633",
+    "viewer/demo-editorial.json": "8809d04b674fd2cf3e64f769bf7c220d2cf23ec114d43ca6265ab62874f12d9e",
+    "tests/fixtures/b5_2/arc-snapshot-v1.json": "16e226138092141fb2576a79b4814422e395bd6ecc2d691a83e6f49516222692",
+    "tests/fixtures/b5_2/arc-register-v1.json": "f94208c989e0fb6b516e29411952f65b16e5ea1f0d554e69a0e180e7ffe4f1b5",
+    "tests/fixtures/b5_2/arc-preview.json": "30cbd7c0eec1081c03d19e879ebea6f748be4bc6df627e8b8a5dccf4ce0b7925",
+    "tests/fixtures/b5_2/arc-demo.json": "15f108c6c9cfe86d2cd11f2989c1935c3be7734ca9c664bacbc8af5f63b87c60",
+    "tests/helpers/d2_v1b.ts": "a7a7d941b276f8e7ea1b5d230191c77635037428f0ea6cc4a60a460f6b1162a8",
+    "tests/d2_v1b/museum-case.test.ts": "cbb281f9b7b766bbe0540f35b9d9a12e8427d3165bc5085d4b326652bd22f6f4",
+    "tests/d2_v1b/generalization.test.ts": "4bf30ce1ac7b7ef1f4b464f19272927bea6eb2ceedabb0a94ef392a43a4df276",
+    "tests/d2_v1b/client.test.ts": "47af89fab0291c01f3e83c9e470df3cd38d276e69f809b8ab819c0a1c82acfaf",
+    "reports/evidence/D2_V1A_CASES_FROZEN_MANIFEST.json": "6bde7d2af825870e99df03e7d1434d8a1e1b35384b729ab006ee313b9d75cdea",
+    "reports/evidence/D2_V0_CASES_FROZEN_MANIFEST.json": "b12b57edb0e01a63310344787fd3fa7c293071ba1f35a7effdb163059061639f"
+  }
+}

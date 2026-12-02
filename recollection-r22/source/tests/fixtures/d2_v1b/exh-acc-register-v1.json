@@ -1,0 +1,48 @@
+{
+  "registerVersion": "visitor-output-0.1",
+  "registerId": "reg:exh-acc-demo-v1",
+  "reviewMode": "DEMO_SIMULATION",
+  "context": {
+    "language": "en",
+    "ageBand": "AGES_12_15"
+  },
+  "baseline": {
+    "snapshotSha256": "7abe14c867967364ccbae0c57c2ff24cacccc89eb6b2e3535b7e7e486fce77b1"
+  },
+  "sources": [
+    {
+      "sourceId": "src:exh-11",
+      "label": "EXH-11 (fictional exhibition plan)",
+      "status": [
+        "DEMO_OWNED"
+      ],
+      "textFields": {
+        "documentType": "DEMO_OWNED",
+        "documentDate": "DEMO_OWNED",
+        "title": "DEMO_OWNED",
+        "exhibitionStatus": "DEMO_OWNED",
+        "objectReference": "DEMO_OWNED",
+        "evidenceText": "DEMO_OWNED",
+        "notes": "DEMO_OWNED"
+      },
+      "media": "NONE"
+    },
+    {
+      "sourceId": "src:acc-24",
+      "label": "ACC-24 (fictional accession register)",
+      "status": [
+        "DEMO_OWNED"
+      ],
+      "textFields": {
+        "documentType": "DEMO_OWNED",
+        "documentDate": "DEMO_OWNED",
+        "title": "DEMO_OWNED",
+        "accessionStatus": "DEMO_OWNED",
+        "objectReference": "DEMO_OWNED",
+        "evidenceText": "DEMO_OWNED",
+        "notes": "DEMO_OWNED"
+      },
+      "media": "NONE"
+    }
+  ]
+}

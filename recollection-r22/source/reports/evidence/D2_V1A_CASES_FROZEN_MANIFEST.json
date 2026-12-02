@@ -1,0 +1,16 @@
+{
+  "manifestVersion": "d2-v1a-frozen-1",
+  "sourceRevision": "cadfc12508231881e7755b20850e597b6ca17ede",
+  "purpose": "24 D2-V1A developer acceptance cases (Q01-Q06, E01-E06, R01-R06, U01-U06), the trusted editorial fixture and their inputs, frozen before implementation. Not a blind evaluation.",
+  "files": {
+    "tests/fixtures/d2_v1a/D2_V1A_CASES.json": "85e47e4a12b821fffc25554ca746b51f406f62bd78d674efd4cea012c6c407c1",
+    "viewer/demo-editorial.json": "8809d04b674fd2cf3e64f769bf7c220d2cf23ec114d43ca6265ab62874f12d9e",
+    "viewer/scenarios.json": "b9d5a58016d4492b611e5ca3f0eb2342e9a3883d59d6ab1a2fa870d044dcc2e3",
+    "tests/fixtures/b5_2/arc-preview.json": "30cbd7c0eec1081c03d19e879ebea6f748be4bc6df627e8b8a5dccf4ce0b7925",
+    "tests/fixtures/b5_2/arc-demo.json": "15f108c6c9cfe86d2cd11f2989c1935c3be7734ca9c664bacbc8af5f63b87c60",
+    "tests/fixtures/b5_2/arc-snapshot-v1.json": "16e226138092141fb2576a79b4814422e395bd6ecc2d691a83e6f49516222692",
+    "tests/fixtures/b5_2/arc-register-v1.json": "f94208c989e0fb6b516e29411952f65b16e5ea1f0d554e69a0e180e7ffe4f1b5",
+    "reports/evidence/B5_2_CASES_FROZEN_MANIFEST.json": "12ed145fab6e9672d1ba92ff6da2c8f8343c5e27701da379395813c6a822e8cb",
+    "reports/evidence/D2_V0_CASES_FROZEN_MANIFEST.json": "b12b57edb0e01a63310344787fd3fa7c293071ba1f35a7effdb163059061639f"
+  }
+}

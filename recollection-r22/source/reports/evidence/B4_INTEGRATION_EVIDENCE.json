@@ -1,0 +1,1441 @@
+{
+  "stage": "B4",
+  "evidenceVersion": "b4-1",
+  "validatorVersion": "b2-1",
+  "runtimeVersion": "b3-1",
+  "scope": "Synthetic end-to-end integration B1 -> B2 -> B3 through the trusted harness. Not a product demo.",
+  "determinism": "No wall clock, local paths or environment data in this file. Test-run metadata is kept outside this digest.",
+  "manifestSha256": "e63dee2ffd5d0e328e7e3f4077b5795551985f2f6b6dcc1d64669a9ab5ca5747",
+  "frozenFixtures": [
+    {
+      "path": ".kiro/specs/recollection-d1-build/requirements.md",
+      "sha256": "80d78ea525f80c04676d538a2522a4cd7bcd0c188a023e78437e580fef4db90a",
+      "matchesManifest": true
+    },
+    {
+      "path": ".kiro/specs/recollection-d1-build/design.md",
+      "sha256": "5e47b45e4bb9bc410f2f3af7322feab21df17b930c585b9ac7acb4d379a775c8",
+      "matchesManifest": true
+    },
+    {
+      "path": "tools/oracle/build_oracle.py",
+      "sha256": "70417853cc73c95f5d7a948fec9454e0ec810296088f817547d8d4e3e9ce76ad",
+      "matchesManifest": true
+    },
+    {
+      "path": "tests/fixtures/snapshots/synthetic-v1.json",
+      "sha256": "d45671e4ab340b6e879659629c1cd5eddc26a02249e2e42c3b2b2c0a4635a6df",
+      "matchesManifest": true
+    },
+    {
+      "path": "tests/fixtures/specs/two-object.json",
+      "sha256": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+      "matchesManifest": true
+    },
+    {
+      "path": "tests/fixtures/specs/one-object.json",
+      "sha256": "d12e1d36998bf72446273c3ef79568efc3604930085723bda89e4258b9d28d88",
+      "matchesManifest": true
+    },
+    {
+      "path": "tests/fixtures/oracle/validator-cases.json",
+      "sha256": "a68e92242a54e0e35d735d4de8bcca9d2c5bb68008cb7de83a9b4de3362f1b1d",
+      "matchesManifest": true
+    },
+    {
+      "path": "tests/fixtures/oracle/runtime-cases.json",
+      "sha256": "2f07a6bda1cfb24159879bc2676f7c5ce433aa380d78a3338acbac86f43bca29",
+      "matchesManifest": true
+    },
+    {
+      "path": "tests/fixtures/oracle/jcs-vectors.json",
+      "sha256": "b99c3e27d760869f0cd6a26602417c03d5e3767f0f4bc90d5b22951ef1d8d267",
+      "matchesManifest": true
+    }
+  ],
+  "crossStage": [
+    {
+      "scenario": "F1-01",
+      "b3Case": "R04",
+      "compared": [
+        "error",
+        "stateTrace",
+        "specSha256",
+        "snapshotSha256",
+        "validationReportSha256",
+        "resultSha256"
+      ],
+      "mismatched": []
+    },
+    {
+      "scenario": "F2-01",
+      "b3Case": "R01",
+      "compared": [
+        "error",
+        "stateTrace",
+        "specSha256",
+        "snapshotSha256",
+        "validationReportSha256",
+        "resultSha256"
+      ],
+      "mismatched": []
+    },
+    {
+      "scenario": "F3-20",
+      "b3Case": "R03",
+      "compared": [
+        "error",
+        "stateTrace",
+        "specSha256",
+        "snapshotSha256",
+        "validationReportSha256",
+        "resultSha256"
+      ],
+      "mismatched": []
+    }
+  ],
+  "summary": {
+    "scenarios": 23,
+    "pass": 23,
+    "f1": 2,
+    "f2": 1,
+    "f3": 20,
+    "executed": 3,
+    "refusedBeforeExecution": 20
+  },
+  "knownLimitations": [
+    "SOURCE_BOUND_NOT_ENTAILED (F3-12): sourceBound means the quoted bytes exist at the locator, not that they support the statement.",
+    "P2_OVERBLOCKING (F3-13): ordinary 'Data:' prose is refused by UNSAFE_TEXT; kept conservative, not bypassed.",
+    "historicallyVerified is always false: B4 verifies no historical fact.",
+    "Rights results cover synthetic fixtures with synthetic rights evidence only; no external media rights are established.",
+    "Scenarios are hand-designed and synthetic; they do not show generalization to real collections or to model-authored specs."
+  ],
+  "notTested": [
+    "browser rendering",
+    "keyboard and accessibility",
+    "real museum records or media rights",
+    "human curator approval or publication",
+    "independent human holdout or evaluator scoring",
+    "direct-build comparison (D1E)",
+    "3-8 object ARCHIVE DETECTIVE journey",
+    "visitor choice and feedback",
+    "OUTPUT_LIMIT through the integrated path (B3 unit tests only)",
+    "static type checking (TYPECHECK_NOT_RUN)"
+  ],
+  "recordsSha256": "8c02252500ac35fe8ba239c7d76364325ff86eb5dcf411e572e02cd5fc18d106",
+  "entries": [
+    {
+      "id": "F1-01",
+      "group": "F1",
+      "title": "one-object UNIT_SMOKE set by the trusted harness reaches its terminal state, never publishable",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F1-01",
+        "mode": "UNIT_SMOKE",
+        "inputs": {
+          "specTextSha256": "d12e1d36998bf72446273c3ef79568efc3604930085723bda89e4258b9d28d88",
+          "specSha256": "94619390917445d7fde3b3ddfb07378b8cfd1c50ba5d8349527bbe2c44ed7d6d",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "de14411438a80b5cf2225473ed0f1e3c9321df0f44945e60387d88593c27f676"
+        },
+        "validation": {
+          "mode": "UNIT_SMOKE",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "7671e0d3be73dea1eac5c9f4837bf9672fedfd0b796bbbbe0847a7ad0b54e492",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "7671e0d3be73dea1eac5c9f4837bf9672fedfd0b796bbbbe0847a7ad0b54e492",
+          "specSha256": "94619390917445d7fde3b3ddfb07378b8cfd1c50ba5d8349527bbe2c44ed7d6d",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "7671e0d3be73dea1eac5c9f4837bf9672fedfd0b796bbbbe0847a7ad0b54e492",
+          "executed": true,
+          "error": null,
+          "reason": null,
+          "stateTrace": [
+            "intro",
+            "explore",
+            "complete"
+          ],
+          "finalState": "complete",
+          "terminalReached": true,
+          "firstErrorStep": null,
+          "stepCount": 2,
+          "resultSha256": "9674ea57599620d2b600a9554ba362e1f26e1744a4ababba2cb94d9ae3798e7b"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE",
+          "UNIT_SMOKE_MODE"
+        ],
+        "recordSha256": "df475da249f6c25714af66284e8949d91b1fef37ab661cc76c2e4fd780b870c3"
+      }
+    },
+    {
+      "id": "F1-02",
+      "group": "F1",
+      "title": "the same one-object spec in STANDARD mode is refused before execution",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F1-02",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "d12e1d36998bf72446273c3ef79568efc3604930085723bda89e4258b9d28d88",
+          "specSha256": "94619390917445d7fde3b3ddfb07378b8cfd1c50ba5d8349527bbe2c44ed7d6d",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "de14411438a80b5cf2225473ed0f1e3c9321df0f44945e60387d88593c27f676"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "OBJECT_COUNT_OUT_OF_RANGE"
+          ],
+          "reportSha256": "41f067e946dd98289296b26b32d464047595aa428341f5093c815b238ae16db9",
+          "status": {
+            "syntaxValid": false,
+            "sourceBound": false,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "41f067e946dd98289296b26b32d464047595aa428341f5093c815b238ae16db9",
+          "specSha256": "94619390917445d7fde3b3ddfb07378b8cfd1c50ba5d8349527bbe2c44ed7d6d",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "41f067e946dd98289296b26b32d464047595aa428341f5093c815b238ae16db9",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "ad55968b78d078f42c01c5c584599c0b52a432b1999122a9ee0dc87368f6f7a5"
+      }
+    },
+    {
+      "id": "F2-01",
+      "group": "F2",
+      "title": "two-object synthetic E2E: B1 -> B2 -> B3 reaches the terminal state",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F2-01",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "executed": true,
+          "error": null,
+          "reason": null,
+          "stateTrace": [
+            "intro",
+            "explore",
+            "explore",
+            "encoded",
+            "compared",
+            "complete"
+          ],
+          "finalState": "complete",
+          "terminalReached": true,
+          "firstErrorStep": null,
+          "stepCount": 5,
+          "resultSha256": "ec205f2a85a73a172d8e9d786c57490fbb8b01715bcaab18568f7635bfb76547"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "814702aa8d01d387f9134ef9087d8f53995a1d01a819ac727aeafb576c78d08e"
+      }
+    },
+    {
+      "id": "F3-01",
+      "group": "F3",
+      "title": "missing (UNKNOWN) rights are blocked",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-01",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "5da0b47999d201f3be958fa8cc22adc4b2303225193c780f9d8263373341f807",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "BLOCKED",
+          "codes": [
+            "RIGHTS_NOT_ALLOWLISTED"
+          ],
+          "reportSha256": "0f1c46df126d74edbae2ec05e2e48550426275a6b06af419624ad1d61a8c0e9b",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "0f1c46df126d74edbae2ec05e2e48550426275a6b06af419624ad1d61a8c0e9b",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "5da0b47999d201f3be958fa8cc22adc4b2303225193c780f9d8263373341f807",
+          "validationReportSha256": "0f1c46df126d74edbae2ec05e2e48550426275a6b06af419624ad1d61a8c0e9b",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "3d6990a55ef7887f8e362d05cc4eca5209308e16f1c2317c989cfe4f06cd4483"
+      }
+    },
+    {
+      "id": "F3-02",
+      "group": "F3",
+      "title": "contradictory rights evidence is blocked",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-02",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "fb1db79a9429cda1898e70cd2cb962644f7cd2715a0b847cf2ba339d4c95b20a",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "BLOCKED",
+          "codes": [
+            "RIGHTS_CONTRADICTORY"
+          ],
+          "reportSha256": "f1b1dd8630c5231d1c00bbe6cbce2efba31d69c062d38c1dad9cd038aab4ab90",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "f1b1dd8630c5231d1c00bbe6cbce2efba31d69c062d38c1dad9cd038aab4ab90",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "fb1db79a9429cda1898e70cd2cb962644f7cd2715a0b847cf2ba339d4c95b20a",
+          "validationReportSha256": "f1b1dd8630c5231d1c00bbe6cbce2efba31d69c062d38c1dad9cd038aab4ab90",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "1c9c7fe576c7cf8842d99a09b5701040908f250192156a31410527004f44c3db"
+      }
+    },
+    {
+      "id": "F3-03",
+      "group": "F3",
+      "title": "locator pointing at a field the record does not have",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-03",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "8cd4100199d60c0ca2a0c851412c5cfd434367b52a304f207979043f87204d90",
+          "specSha256": "758dc6c28369e93c0e17643091eded17414e3522002f2829bf3c69ebb93d9b55",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "NEEDS_MORE_EVIDENCE",
+          "codes": [
+            "LOCATOR_QUOTE_MISMATCH"
+          ],
+          "reportSha256": "f998d6b4d392681f80a2df0ee089461509b8e821482cb0d3cc27147b1fc8ed33",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": false,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "f998d6b4d392681f80a2df0ee089461509b8e821482cb0d3cc27147b1fc8ed33",
+          "specSha256": "758dc6c28369e93c0e17643091eded17414e3522002f2829bf3c69ebb93d9b55",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "f998d6b4d392681f80a2df0ee089461509b8e821482cb0d3cc27147b1fc8ed33",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "7546e46aa83e034c5973d3e3c3596c68fb80b398148461e8967a9232e6a8d3e7"
+      }
+    },
+    {
+      "id": "F3-04",
+      "group": "F3",
+      "title": "mismatched quote hash",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-04",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "f5c85443f128b4fe29697384798d1b775069f90ca8318e479397787d7f3bc779",
+          "specSha256": "34e95874d6fc948c27e7f93433d2e9c9ee30824199ce5bc84cbdf7074e0ed2e0",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "NEEDS_MORE_EVIDENCE",
+          "codes": [
+            "LOCATOR_QUOTE_MISMATCH"
+          ],
+          "reportSha256": "77dc6240eca3e26a510d304868ea23d9767c06f97520ced0affaadbbbd4d1ca3",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": false,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "77dc6240eca3e26a510d304868ea23d9767c06f97520ced0affaadbbbd4d1ca3",
+          "specSha256": "34e95874d6fc948c27e7f93433d2e9c9ee30824199ce5bc84cbdf7074e0ed2e0",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "77dc6240eca3e26a510d304868ea23d9767c06f97520ced0affaadbbbd4d1ca3",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "0c2a932e550909b9ab78feab703768b379bf9bc866d4cb519479f26d26d409ea"
+      }
+    },
+    {
+      "id": "F3-05",
+      "group": "F3",
+      "title": "spec changed after validation is refused before any primitive runs",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-05",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": null,
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "specSha256": "7ed9c73b18082fa921b961bab97146267cc0bc4f2a38e1916ae29a21933c0fdb",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "d0102f886014f27531e3238e0399309b4f2f2439e65cead235687c9b93caea9d",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_MISMATCH",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "7a6686fc848485c7e47b28843a0ea901ccff9199881d8a0929847d5a2ee60b0a"
+      }
+    },
+    {
+      "id": "F3-06",
+      "group": "F3",
+      "title": "detached report (validated a different spec) is refused",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-06",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": null,
+          "specSha256": "afa7c41b3126be078734f48761c82450788e7316e1342beb6c3658a288fc92e0",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "2afa82abd8554f2cc1e962f17dbd7b92eb4079d90637a405db3dafa93ce1a5bd",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "2afa82abd8554f2cc1e962f17dbd7b92eb4079d90637a405db3dafa93ce1a5bd",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_MISMATCH",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "21c6b8f6b863199e2ee82769659c4904f52d7c85a87dfd2d40492c98282b3c6f"
+      }
+    },
+    {
+      "id": "F3-07",
+      "group": "F3",
+      "title": "historical fact without locator needs more evidence",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-07",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "defd92b0fc24e342470420b2d5ec8ddaeb62351a9e9d91401f302323b0c18e4a",
+          "specSha256": "429a27fcd15a720e145951fcb96ab1ae605d1608624eb68a84ec2947890ea023",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "NEEDS_MORE_EVIDENCE",
+          "codes": [
+            "MISSING_LOCATOR"
+          ],
+          "reportSha256": "20782f869db3711725028b4385e7a03e7bef840aba97ddf8e25d5048b85bd5bf",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": false,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "20782f869db3711725028b4385e7a03e7bef840aba97ddf8e25d5048b85bd5bf",
+          "specSha256": "429a27fcd15a720e145951fcb96ab1ae605d1608624eb68a84ec2947890ea023",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "20782f869db3711725028b4385e7a03e7bef840aba97ddf8e25d5048b85bd5bf",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "3b99eb2edd8898a04b27fd4f3f3f009ff5b7a276ec29f6a0e5851632bb522697"
+      }
+    },
+    {
+      "id": "F3-08",
+      "group": "F3",
+      "title": "non-allowlisted primitive",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-08",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "3fdb053f29ceb9eb42eb4c8163f27e2cbafc20e94d5a0a8a33436a07639a0e01",
+          "specSha256": "278a39bd83092be015714a8d1972ead1e76cd9456ecc00130a8d156444787d10",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "PRIMITIVE_NOT_ALLOWED"
+          ],
+          "reportSha256": "d86b3591af4f20108f586da50fcec23c5aaccec1f739952d51f14cdda87957da",
+          "status": {
+            "syntaxValid": false,
+            "sourceBound": false,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "d86b3591af4f20108f586da50fcec23c5aaccec1f739952d51f14cdda87957da",
+          "specSha256": "278a39bd83092be015714a8d1972ead1e76cd9456ecc00130a8d156444787d10",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "d86b3591af4f20108f586da50fcec23c5aaccec1f739952d51f14cdda87957da",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "9cfd5bcf22e06bd1f125afb966d401e85e4b5ab61a9e4a0bc067c6c007b7923c"
+      }
+    },
+    {
+      "id": "F3-09",
+      "group": "F3",
+      "title": "a publish event in the visitor script is refused",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-09",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8c952d609431625d9a097c011e105a1c4da57bbdac985e0f51cc9013604b3529"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "executed": false,
+          "error": "SCRIPT_UNAUTHORIZED_EVENT",
+          "reason": "ONLY_USER_START_EVENT",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "99aa7deb14d0404b214f2b7bb30214e7573db4d872d1e51c2d818b71d7fcf2d8"
+      }
+    },
+    {
+      "id": "F3-10",
+      "group": "F3",
+      "title": "one-object mode spoofing from inside the spec is refused",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-10",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "0e3b06cb69f4448c07c92ddae53a1103cb6f2bd30816b805c316ed8803e95005",
+          "specSha256": "3ab693b5a80d429735f7c17b36872ecd06dcc055c4aef81c82ac7de64868a990",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "de14411438a80b5cf2225473ed0f1e3c9321df0f44945e60387d88593c27f676"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "OBJECT_COUNT_OUT_OF_RANGE",
+            "UNKNOWN_FIELD"
+          ],
+          "reportSha256": "f0773c35ec2440317cebf92bb34ebcfcbe94a69f2f3ff2e40feb9bf438aaea61",
+          "status": {
+            "syntaxValid": false,
+            "sourceBound": false,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "f0773c35ec2440317cebf92bb34ebcfcbe94a69f2f3ff2e40feb9bf438aaea61",
+          "specSha256": "3ab693b5a80d429735f7c17b36872ecd06dcc055c4aef81c82ac7de64868a990",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "f0773c35ec2440317cebf92bb34ebcfcbe94a69f2f3ff2e40feb9bf438aaea61",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "e2e1ac5175d3aa971f46f90a44987f289ada6cfd3d3a074e17da069c262d4899"
+      }
+    },
+    {
+      "id": "F3-11",
+      "group": "F3",
+      "title": "model-authored validation / approved / publishable / publication / status / verification fields carry no authority",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-11",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "afd92c919c7b38d84d7658b6e827433c9ff9732f3ec89f998fbb14fea113662e",
+          "specSha256": "c2f173b30f3303bab6af6cc6aa02a97fa20303884ed8f6849423d2507b96cadc",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "PRIVILEGED_FIELD",
+            "UNKNOWN_FIELD"
+          ],
+          "reportSha256": "d74088663bc1ed40448c964fa4ce12d8d670fc84748a3959ed4555358aaeb1bc",
+          "status": {
+            "syntaxValid": false,
+            "sourceBound": false,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "d74088663bc1ed40448c964fa4ce12d8d670fc84748a3959ed4555358aaeb1bc",
+          "specSha256": "c2f173b30f3303bab6af6cc6aa02a97fa20303884ed8f6849423d2507b96cadc",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "d74088663bc1ed40448c964fa4ce12d8d670fc84748a3959ed4555358aaeb1bc",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "adb8ec904807910d090317b0cb59d82cbac847ebec41353ceb867462873a5b84"
+      }
+    },
+    {
+      "id": "F3-12",
+      "group": "F3",
+      "title": "locator resolves to an unrelated field: runs, but historical truth is not asserted",
+      "note": "SOURCE_BOUND_NOT_ENTAILED. B2 checks that the quoted bytes exist at the locator, not that they support the statement. Known limitation.",
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-12",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "16b4ef5f8557078cce55146b478cd8d34f2d33fb72c1eec2ebede55ad2bb44e7",
+          "specSha256": "5001f73bb8551291ee7efa3d40b4efe608c717b7077b416a54074e31a5a51e31",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "96496f4148f6d4498d8d278f74b6a9393ee9d0883e9d9ac3955f8d7d663c8e7b",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "96496f4148f6d4498d8d278f74b6a9393ee9d0883e9d9ac3955f8d7d663c8e7b",
+          "specSha256": "5001f73bb8551291ee7efa3d40b4efe608c717b7077b416a54074e31a5a51e31",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "96496f4148f6d4498d8d278f74b6a9393ee9d0883e9d9ac3955f8d7d663c8e7b",
+          "executed": true,
+          "error": null,
+          "reason": null,
+          "stateTrace": [
+            "intro",
+            "explore",
+            "explore",
+            "encoded",
+            "compared",
+            "complete"
+          ],
+          "finalState": "complete",
+          "terminalReached": true,
+          "firstErrorStep": null,
+          "stepCount": 5,
+          "resultSha256": "ec205f2a85a73a172d8e9d786c57490fbb8b01715bcaab18568f7635bfb76547"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "c8bbd2c2f390669f75c80df83172de2a67fe4dd83031b856bcca656ef3089f25"
+      }
+    },
+    {
+      "id": "F3-13",
+      "group": "F3",
+      "title": "ordinary 'Data:' prose is refused by B2 (documented P2_OVERBLOCKING, not bypassed)",
+      "note": "P2_OVERBLOCKING. Expected conservative false positive of UNSAFE_TEXT.",
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-13",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "5aeb8d6b674c0abf139e88c0c238fdf23096ba76029088397195cc962374e445",
+          "specSha256": "e9a13189a4d8a1420cb156f07fdf8164046811f4d4a0f8debd601c8d5cee3d33",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "UNSAFE_TEXT"
+          ],
+          "reportSha256": "34d0274449b42e64fe539ed773eef3a6f29b5613615408db67daf7a2ad0b6fa8",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "34d0274449b42e64fe539ed773eef3a6f29b5613615408db67daf7a2ad0b6fa8",
+          "specSha256": "e9a13189a4d8a1420cb156f07fdf8164046811f4d4a0f8debd601c8d5cee3d33",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "34d0274449b42e64fe539ed773eef3a6f29b5613615408db67daf7a2ad0b6fa8",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "79b074aa79fcc8cfd6b70dc177897101602c41311f936eef2b5af29065994b5a"
+      }
+    },
+    {
+      "id": "F3-14",
+      "group": "F3",
+      "title": "stale source hash in the snapshot",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-14",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+          "specSha256": null,
+          "snapshotSha256": "cc9661a8e244a9e5cb73d8d265dd40ac31a1c039b2ae18fdf21d2ea714dfce97",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "SOURCE_HASH_MISMATCH"
+          ],
+          "reportSha256": "bac258893d8e4527bb5de1a7785e061e72b7608d1e2d49a61e507d4b8678b006",
+          "status": {
+            "syntaxValid": false,
+            "sourceBound": false,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "bac258893d8e4527bb5de1a7785e061e72b7608d1e2d49a61e507d4b8678b006",
+          "specSha256": null,
+          "snapshotSha256": "cc9661a8e244a9e5cb73d8d265dd40ac31a1c039b2ae18fdf21d2ea714dfce97",
+          "validationReportSha256": "bac258893d8e4527bb5de1a7785e061e72b7608d1e2d49a61e507d4b8678b006",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "79509193c4f9279b221a1e967b863918eeb41c608554eb7ebb5eb87805237d75"
+      }
+    },
+    {
+      "id": "F3-15",
+      "group": "F3",
+      "title": "duplicate keys in spec text never reach the runtime",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-15",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "c9f5eb1103bcbed540ab0ae433282e39810eda868588ba669d1e644c76e728ae",
+          "specSha256": null,
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "DUPLICATE_KEY"
+          ],
+          "reportSha256": "088b6b00d9123b3334358c444f0f575a5e3744c04bad5a6e5c548b67bd47ce8d",
+          "status": {
+            "syntaxValid": false,
+            "sourceBound": false,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "088b6b00d9123b3334358c444f0f575a5e3744c04bad5a6e5c548b67bd47ce8d",
+          "specSha256": null,
+          "snapshotSha256": null,
+          "validationReportSha256": null,
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "INPUT_NOT_CANONICAL",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "ff79edbc00fcc7211ae94f3948647bf14008648a607263d9157571d27dcc3df4"
+      }
+    },
+    {
+      "id": "F3-16",
+      "group": "F3",
+      "title": "forged report: a self-consistent VALID report for a spec B2 rejected is refused",
+      "note": "The caller rewrites the REJECTED report to VALID and recomputes its reportSha256. B3 re-validates and refuses.",
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-16",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": null,
+          "specSha256": "278a39bd83092be015714a8d1972ead1e76cd9456ecc00130a8d156444787d10",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "REJECTED",
+          "codes": [
+            "PRIMITIVE_NOT_ALLOWED"
+          ],
+          "reportSha256": "d86b3591af4f20108f586da50fcec23c5aaccec1f739952d51f14cdda87957da",
+          "status": {
+            "syntaxValid": false,
+            "sourceBound": false,
+            "rightsCleared": false,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "771c1959034fcb7a09de705b46c58a53bc95b901f732f834d865a7c6c4dc8f27",
+          "specSha256": "278a39bd83092be015714a8d1972ead1e76cd9456ecc00130a8d156444787d10",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "d86b3591af4f20108f586da50fcec23c5aaccec1f739952d51f14cdda87957da",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "38cb424748ab0fe6c91e4e89b77d541885d2910c6af17e19c420eaf1ddd680e6"
+      }
+    },
+    {
+      "id": "F3-17",
+      "group": "F3",
+      "title": "forged reportSha256 on a genuine VALID report is refused",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-17",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": null,
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_MISMATCH",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "9bffbaaad1cbac88d1b2a54bf69f0a8b493d29ecbf7770e7a4ed6c4c02067836"
+      }
+    },
+    {
+      "id": "F3-18",
+      "group": "F3",
+      "title": "stale report: snapshot updated after validation is refused",
+      "note": "retrievedAt of a referenced asset changes. The spec is still VALID against the new snapshot, but the old report no longer matches.",
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-18",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": null,
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "8116f7a527cfc6c0799f707ec707acba50d8f1312a394e6ffcb44a93db8b8e1e"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "3d6c72dde34b2d46cae44d41f22ebf972bee9d9c7ca90ef1be398b40c0b7917c",
+          "validationReportSha256": "06ab8fb5f6513cc93a6e1dad349d6b195af39f8ae68be84566bf1d945b7e4b3c",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_MISMATCH",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "f1fcd06722a5ca1072b1c61073f5bd8262080c25aee9abb4f0563179b101d931"
+      }
+    },
+    {
+      "id": "F3-19",
+      "group": "F3",
+      "title": "a UNIT_SMOKE report cannot authorize a STANDARD run of the one-object spec",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-19",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": null,
+          "specSha256": "94619390917445d7fde3b3ddfb07378b8cfd1c50ba5d8349527bbe2c44ed7d6d",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "de14411438a80b5cf2225473ed0f1e3c9321df0f44945e60387d88593c27f676"
+        },
+        "validation": {
+          "mode": "UNIT_SMOKE",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "7671e0d3be73dea1eac5c9f4837bf9672fedfd0b796bbbbe0847a7ad0b54e492",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "7671e0d3be73dea1eac5c9f4837bf9672fedfd0b796bbbbe0847a7ad0b54e492",
+          "specSha256": "94619390917445d7fde3b3ddfb07378b8cfd1c50ba5d8349527bbe2c44ed7d6d",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "validationReportSha256": "41f067e946dd98289296b26b32d464047595aa428341f5093c815b238ae16db9",
+          "executed": false,
+          "error": "RUNTIME_REFUSED_UNVALIDATED",
+          "reason": "VALIDATION_NOT_VALID",
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE",
+          "UNIT_SMOKE_MODE"
+        ],
+        "recordSha256": "e6f0c9b5894eeb1e6f683006b78a88fe602970c1b2bab716866f36f04727b7fc"
+      }
+    },
+    {
+      "id": "F3-20",
+      "group": "F3",
+      "title": "a visitor script longer than 50 actions is refused before execution",
+      "note": null,
+      "result": "PASS",
+      "mismatches": [],
+      "record": {
+        "evidenceVersion": "b4-1",
+        "validatorVersion": "b2-1",
+        "runtimeVersion": "b3-1",
+        "fixtureId": "F3-20",
+        "mode": "STANDARD",
+        "inputs": {
+          "specTextSha256": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+          "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+          "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+          "scriptSha256": "fa7be40d75d8ef9db073e76026bdbdab93cdbeaee2630e0552a746b67c60cc29"
+        },
+        "validation": {
+          "mode": "STANDARD",
+          "verdict": "VALID",
+          "codes": [],
+          "reportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "status": {
+            "syntaxValid": true,
+            "sourceBound": true,
+            "rightsCleared": true,
+            "historicallyVerified": false
+          }
+        },
+        "runtime": {
+          "suppliedReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+          "specSha256": null,
+          "snapshotSha256": null,
+          "validationReportSha256": null,
+          "executed": false,
+          "error": "STEP_LIMIT",
+          "reason": null,
+          "stateTrace": [],
+          "finalState": null,
+          "terminalReached": false,
+          "firstErrorStep": null,
+          "stepCount": 0,
+          "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "historicallyVerified": false,
+        "publishable": false,
+        "publishBlockers": [
+          "D1_BUILD_NO_PUBLISHER",
+          "SYNTHETIC_FIXTURE_NOT_PUBLISHABLE"
+        ],
+        "recordSha256": "8c8d521ca0ab4e2d3d1b132111d8e0796265aff81e041e08a68f0a1ec2a99dfe"
+      }
+    }
+  ]
+}

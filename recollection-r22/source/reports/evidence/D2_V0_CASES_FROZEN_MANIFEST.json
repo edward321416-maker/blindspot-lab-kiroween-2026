@@ -1,0 +1,14 @@
+{
+  "manifestVersion": "d2-v0-frozen-1",
+  "sourceRevision": "c02ac7caee1eb163d5ed24b108605c6bb89f5cb0",
+  "purpose": "24 D2-V0 developer cases (T01-T06, S01-S06, L01-L06, U01-U06) and their scenario inputs, frozen before any viewer code. Not a blind evaluation.",
+  "files": {
+    "tests/fixtures/d2_v0/D2_V0_CASES.json": "c8344253edc7541e9416172cc6d21cd18ab08e0a5628b506722d107044afd2eb",
+    "viewer/scenarios.json": "b9d5a58016d4492b611e5ca3f0eb2342e9a3883d59d6ab1a2fa870d044dcc2e3",
+    "tests/fixtures/b5_2/arc-preview.json": "30cbd7c0eec1081c03d19e879ebea6f748be4bc6df627e8b8a5dccf4ce0b7925",
+    "tests/fixtures/b5_2/arc-demo.json": "15f108c6c9cfe86d2cd11f2989c1935c3be7734ca9c664bacbc8af5f63b87c60",
+    "tests/fixtures/b5_2/arc-snapshot-v1.json": "16e226138092141fb2576a79b4814422e395bd6ecc2d691a83e6f49516222692",
+    "tests/fixtures/b5_2/arc-register-v1.json": "f94208c989e0fb6b516e29411952f65b16e5ea1f0d554e69a0e180e7ffe4f1b5",
+    "reports/evidence/B5_2_CASES_FROZEN_MANIFEST.json": "12ed145fab6e9672d1ba92ff6da2c8f8343c5e27701da379395813c6a822e8cb"
+  }
+}

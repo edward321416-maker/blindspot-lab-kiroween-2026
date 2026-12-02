@@ -1,0 +1,30 @@
+diff --git a/authoring/session.ts b/authoring/session.ts
+index 6466909..5df98f4 100644
+--- a/authoring/session.ts
++++ b/authoring/session.ts
+@@ -98,12 +98,14 @@ export function evaluate(state: AuthoringState): Evaluation {
+   const reasons: string[] = [];
+   let status: Status;
+   if (state.draft === null) status = "NO_DRAFT";
+-  else if (state.draft.status === "HOLD") { status = "HOLD"; reasons.push(...state.draft.holdReasons); }
++  // A withdrawal outranks every workflow state, a held draft included. The hold reasons are codes only and still explain it.
+   else if (DOC_IDS.some((d) => state.rights[d] === "REVOKED")) {
+     status = "BLOCKED";
+     reasons.push("RIGHTS_REVOKED");
++    if (state.draft.status === "HOLD") reasons.push(...state.draft.holdReasons);
+     for (const r of state.receipts) receiptChecks[r.questionId] = { ok: false, reasons: ["BINDING_UNAVAILABLE"] };
+   }
++  else if (state.draft.status === "HOLD") { status = "HOLD"; reasons.push(...state.draft.holdReasons); }
+   else {
+     if (broken.length > 0) reasons.push(...new Set(broken.map((b) => `EVIDENCE_${b.code}`)));
+     for (const r of state.receipts) {
+@@ -248,7 +250,8 @@ function blockFor(quote: ChainRun, s: Span) {
+ /** The JSON the authoring page draws. Text of a revoked record, draft wording and the visitor part are never included while held. */
+ export function view(state: AuthoringState) {
+   const ev = evaluate(state);
+-  const held = ev.status === "BLOCKED";
++  // Output boundary, checked on its own: while any record is withdrawn no draft wording or quote leaves the server.
++  const held = ev.status === "BLOCKED" || DOC_IDS.some((d) => state.rights[d] === "REVOKED");
+   const records = state.records.map((r) => {
+     const revoked = state.rights[r.docId] === "REVOKED";
+     return { docId: r.docId, label: r.label, rights: state.rights[r.docId], rightsLog: state.rightsSincePrep[r.docId],

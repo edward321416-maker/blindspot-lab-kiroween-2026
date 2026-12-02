@@ -1,0 +1,80 @@
+{
+  "oracleVersion": "b0-1",
+  "vectors": [
+    {
+      "id": "J01-key-order",
+      "input": "{\"b\":2,\"a\":1}",
+      "canonical": "{\"a\":1,\"b\":2}",
+      "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777"
+    },
+    {
+      "id": "J02-nested",
+      "input": "{\"z\":[3,{\"y\":true,\"x\":null}],\"a\":{\"c\":\"d\",\"b\":-7}}",
+      "canonical": "{\"a\":{\"b\":-7,\"c\":\"d\"},\"z\":[3,{\"x\":null,\"y\":true}]}",
+      "sha256": "14ad6f3200230df69871074f05ac318db484978a6e9a81c75797ae8489dd594c"
+    },
+    {
+      "id": "J03-escapes",
+      "input": "{\"s\": \"\\u0000\\b\\t\\n\\f\\r\\\"\\\\/\\u001f\\u007f\"}",
+      "canonical": "{\"s\":\"\\u0000\\b\\t\\n\\f\\r\\\"\\\\/\\u001f\"}",
+      "sha256": "fd55251bfbd82a0d6766449e2df8f44cbcf70953ecc969dbfc582d429fe47912"
+    },
+    {
+      "id": "J04-non-ascii",
+      "input": "{\"k\":\"한국어 é ✓\"}",
+      "canonical": "{\"k\":\"한국어 é ✓\"}",
+      "sha256": "ad4692ed217aefcf8bef8173f46b276d6aaafb5cd39121a8d4f09090d5824565"
+    },
+    {
+      "id": "J05-utf16-order",
+      "input": "{\"\\uff61\":1,\"\\ud83d\\ude00\":2,\"a\":3}",
+      "canonical": "{\"a\":3,\"😀\":2,\"｡\":1}",
+      "sha256": "abec372b4e59235407b56223f98d823bec3eaa45c7ae810db0b91fbabc074673"
+    },
+    {
+      "id": "J06-integers",
+      "input": "[0,-1,9007199254740991,-9007199254740991]",
+      "canonical": "[0,-1,9007199254740991,-9007199254740991]",
+      "sha256": "d1f4b91349edc7ebd49ff1de73304f618c38a7456b5e36df82573d372466fff6"
+    },
+    {
+      "id": "J07-integral-literals",
+      "input": "[1.0,-0,2e2]",
+      "canonical": "[1,0,200]",
+      "sha256": "c27ea94b88e4cdb792e53b52a76c8a34e8f51e3e2b628cc79e098cc0fdc9f7c5"
+    },
+    {
+      "id": "J08-literals",
+      "input": "[true,false,null]",
+      "canonical": "[true,false,null]",
+      "sha256": "4d0f18de2133118249c26acc481838d4f6bb6bc1de882d99abbd19ae9397e8df"
+    },
+    {
+      "id": "J09-empty",
+      "input": "{\"a\":[],\"b\":{}}",
+      "canonical": "{\"a\":[],\"b\":{}}",
+      "sha256": "9959f7ea5ff37e0cf81634a894845a335eb6e26fbad0877944e9bc009b4f0644"
+    },
+    {
+      "id": "J10-numeric-keys",
+      "input": "{\"9\":1,\"10\":2,\"a\":3}",
+      "canonical": "{\"10\":2,\"9\":1,\"a\":3}",
+      "sha256": "fad7c1f834d1646d12be6f36a7ddae41100ac9368e364c585a8074ac5ceb696d"
+    },
+    {
+      "id": "E01-fraction",
+      "input": "{\"n\":1.5}",
+      "error": "NON_INTEGER_NUMBER"
+    },
+    {
+      "id": "E02-unsafe-integer",
+      "input": "[9007199254740993]",
+      "error": "NON_INTEGER_NUMBER"
+    },
+    {
+      "id": "E03-small-fraction",
+      "input": "[1e-1]",
+      "error": "NON_INTEGER_NUMBER"
+    }
+  ]
+}

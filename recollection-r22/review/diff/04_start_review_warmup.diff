@@ -1,0 +1,49 @@
+diff --git a/START_REVIEW.ps1 b/START_REVIEW.ps1
+index 6a22e50..6609954 100644
+--- a/START_REVIEW.ps1
++++ b/START_REVIEW.ps1
+@@ -2,8 +2,8 @@
+ # Starts, on 127.0.0.1 only: the local Ollama server if it is not already running (models already on this machine; no
+ # download), the authoring server (repo\authoring\server.ts) and the preserved RC2 static site. Each URL is confirmed
+ # with a real HTTP request before it is printed, and written to run\urls.json. Stop with STOP_REVIEW.ps1.
+-#   powershell -NoProfile -ExecutionPolicy Bypass -File START_REVIEW.ps1 [-NoBrowser] [-Model gemma4:12b]
+-param([switch]$NoBrowser, [string]$Model = "gemma4:12b")
++#   powershell -NoProfile -ExecutionPolicy Bypass -File START_REVIEW.ps1 [-NoBrowser] [-Model gemma4:12b] [-SkipWarmup]
++param([switch]$NoBrowser, [string]$Model = "gemma4:12b", [switch]$SkipWarmup)
+ $ErrorActionPreference = "Stop"
+ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
+ $runDir = Join-Path $here "run"
+@@ -32,9 +32,32 @@ if (-not $ollamaUp) {
+   }
+ }
+ $hasModel = $false
+-if ($ollamaUp) { try { $tags = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:11434/api/tags).Content | ConvertFrom-Json; $hasModel = @($tags.models | Where-Object { $_.name -eq $Model }).Count -gt 0 } catch { } }
++$digest = ""
++if ($ollamaUp) { try { $tags = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:11434/api/tags).Content | ConvertFrom-Json; $hit = @($tags.models | Where-Object { $_.name -eq $Model }); $hasModel = $hit.Count -gt 0; if ($hasModel) { $digest = $hit[0].digest } } catch { } }
+ $provider = if ($hasModel) { "ollama" } else { "none" }
+ 
++# 1b. Visible warm-up: load the model into memory before the first Generate. A cold load from disk can take minutes, and
++# Node's built-in fetch (used by the authoring server) waits at most 300 s for response headers by default, so a cold
++# first generation can fail. Prompt "OK", one output token, loopback only. The outcome is appended to run\warmup.log
++# (time, model, digest, outcome, seconds; no record text). Skip with -SkipWarmup.
++if ($hasModel -and -not $SkipWarmup) {
++  $wlog = Join-Path $runDir "warmup.log"
++  Write-Host ("Loading the local model {0} into memory (the first load can take several minutes)..." -f $Model)
++  $job = Start-Job -ScriptBlock {
++    param($m)
++    $b = @{ model = $m; prompt = "OK"; stream = $false; think = $false; keep_alive = "30m"; options = @{ num_predict = 1 } } | ConvertTo-Json
++    $sw = [Diagnostics.Stopwatch]::StartNew()
++    try { $r = Invoke-RestMethod -Uri "http://127.0.0.1:11434/api/generate" -Method Post -Body $b -ContentType "application/json" -TimeoutSec 1200; "OK {0} s (load {1} ms)" -f [int]$sw.Elapsed.TotalSeconds, [int]($r.load_duration / 1e6) }
++    catch { "FAIL {0} s: {1}" -f [int]$sw.Elapsed.TotalSeconds, $_.Exception.Message }
++  } -ArgumentList $Model
++  $t = [Diagnostics.Stopwatch]::StartNew()
++  while ($job.State -eq "Running") { Start-Sleep -Seconds 5; Write-Host ("  ... {0} s" -f [int]$t.Elapsed.TotalSeconds) }
++  $outcome = [string](Receive-Job $job)
++  Remove-Job $job
++  ("{0}`t{1}`t{2}`t{3}" -f (Get-Date -Format o), $Model, $digest, $outcome) | Add-Content -Encoding utf8 $wlog
++  Write-Host ("  model warm-up: {0}" -f $outcome)
++}
++
+ # 2. Authoring server.
+ $urls = [ordered]@{}
+ $authLog = Join-Path $runDir "authoring.log"

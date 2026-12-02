@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="d2-csrf" content="__D2_CSRF__">
+<title>Re:Collection 기록 탐정 데모 D2-V1B (게시 안 됨)</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/demo.css">
+<script type="module" src="/assets/demo-app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <h1>Re:Collection 기록 탐정 <span class="tag">D2-V1B</span></h1>
+  <p class="flags"><span class="flag">FICTIONAL SYNTHETIC / NOT HISTORICAL FACT</span> <span class="flag">DEMO_SIMULATION</span> <span class="flag">DEMO_EDITORIAL_REVIEW · 실제 큐레이터 승인 아님</span> <span class="flag">publishable: false</span> <span class="flag">historicalTruthVerified: false</span></p>
+  <p class="small">가상의 기록 두 건으로 하는 3~5분 탐구 데모입니다. 1. 자료 확인 화면에서 사례(가상 기록 묶음)를 고릅니다. 이 컴퓨터(127.0.0.1)에서만 열리며, 모든 상태는 로컬 코드의 실제 B1→B5.2 결과와 데모 편집 검토 영수증에서 나옵니다. 맞고 틀림을 판정하지 않습니다.</p>
+</header>
+<nav class="screens" aria-label="화면">
+  <button type="button" id="nav-intake" aria-controls="screen-intake">1. 자료 확인</button>
+  <button type="button" id="nav-editorial" aria-controls="screen-editorial">2. 데모 편집 검토</button>
+  <button type="button" id="nav-visitor" aria-controls="screen-visitor">3. 방문자 탐험</button>
+  <button type="button" id="nav-change" aria-controls="screen-change">4. 자료 변경</button>
+</nav>
+<div class="statusbar">
+  <p id="status" role="status" aria-live="polite" aria-atomic="true" data-state="IDLE"></p>
+</div>
+<div class="layout">
+<main id="main" tabindex="-1">
+  <section id="screen-intake" aria-labelledby="h-intake" hidden>
+    <h2 id="h-intake" tabindex="-1">1. 자료 확인</h2>
+    <p class="small">고른 사례의 신뢰 픽스처 가상 기록입니다. 값은 현재 권리가 허용할 때만 보입니다.</p>
+    <div id="intake-cards" class="cards"></div>
+  </section>
+  <section id="screen-editorial" aria-labelledby="h-editorial" hidden>
+    <h2 id="h-editorial" tabindex="-1">2. 데모 편집 검토</h2>
+    <div id="editorial-body"></div>
+  </section>
+  <section id="screen-visitor" aria-labelledby="h-visitor" hidden>
+    <h2 id="h-visitor" tabindex="-1">3. 방문자 탐험</h2>
+    <p class="small">원문 인용은 기록에 그 값이 있다는 뜻일 뿐, 주장이 참이라는 뜻이 아닙니다. 선택은 기록만 되고 맞고 틀림을 판정하지 않습니다.</p>
+    <h3>원천 인용 (B5.2)</h3>
+    <div id="visitor-preview" class="blocks"></div>
+    <h3>데모 검토된 질문</h3>
+    <div id="visitor-questions"></div>
+    <h3>원천 → 질문 → 선택 → 검토 추적</h3>
+    <div id="visitor-trace"></div>
+  </section>
+  <section id="screen-change" aria-labelledby="h-change" hidden>
+    <h2 id="h-change" tabindex="-1">4. 자료 변경</h2>
+    <p class="small">변경 대상 필드와 권리 대상 기록은 아래 표에 나옵니다. 가상의 원천 값이나 권리를 바꾸면 서버가 실제 검증 체인을 다시 실행하고, 데모 검토 영수증을 다시 확인합니다.</p>
+    <p class="small"><strong>DEMO_ONLY</strong> · 권리 회수·복원 버튼은 권리 보유자 행동을 흉내 내는 데모 조작입니다. 실제 권리 결정이 아닙니다.</p>
+    <div class="scenario-grid" role="group" aria-label="자료 변경 실험">
+      <button type="button" class="action" data-action="SET_LEDGER_IN_SERVICE" data-focus-key="act-SET_LEDGER_IN_SERVICE">대상 기록의 상태 항목 바꾸기 (데모)</button>
+      <button type="button" class="action" data-action="SET_LEDGER_NOT_RECORDED" data-focus-key="act-SET_LEDGER_NOT_RECORDED">대상 기록의 상태 항목 원래대로 (데모)</button>
+      <button type="button" class="action" data-action="NO_OP_REWRITE" data-focus-key="act-NO_OP_REWRITE">같은 값 다시 쓰기 (바이트 동일)</button>
+      <button type="button" class="action" data-action="REVOKE_RIGHTS" data-focus-key="act-REVOKE_RIGHTS">대상 기록 권리 회수</button>
+      <button type="button" class="action" data-action="RESTORE_RIGHTS" data-focus-key="act-RESTORE_RIGHTS">대상 기록 권리 복원</button>
+      <button type="button" class="action" data-action="RESET" data-focus-key="act-RESET">이 사례 처음으로</button>
+      <button type="button" class="action" data-action="STATE" data-focus-key="act-STATE">현재 상태 다시 불러오기</button>
+    </div>
+    <div id="change-body"></div>
+  </section>
+</main>
+<aside class="legend" aria-labelledby="h-legend">
+  <h2 id="h-legend">상태 안내</h2>
+  <dl class="pairs">
+    <dt>PENDING</dt><dd>데모 검토 전입니다. 질문을 보여 주지 않습니다.</dd>
+    <dt>CURRENT</dt><dd>현재 원천·권리·문장에 묶인 데모 영수증이 있습니다.</dd>
+    <dt>STALE</dt><dd>무언가 바뀌어 영수증이 무효입니다. 다시 데모 검토가 필요합니다.</dd>
+    <dt>BLOCKED</dt><dd>권리가 회수되었습니다. 인용과 질문을 모두 지웁니다.</dd>
+  </dl>
+  <p class="small"><a href="/">D2-V0 인용 미리보기로 이동</a></p>
+</aside>
+</div>
+<footer class="small">로컬 개발용 데모입니다. 공개 링크, 로그인, 실제 승인, 게시 기능이 없습니다.</footer>
+</body>
+</html>

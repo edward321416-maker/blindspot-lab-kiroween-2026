@@ -1,0 +1,37 @@
+{
+  "registerVersion": "visitor-output-0.1",
+  "registerId": "reg:arc-demo-v1",
+  "reviewMode": "DEMO_SIMULATION",
+  "context": { "language": "en", "ageBand": "AGES_12_15" },
+  "baseline": { "snapshotSha256": "f7257fffe5b4b44cba90db03b0e26c7bf607a56e6e5a66100d74680bdbd325db" },
+  "sources": [
+    {
+      "sourceId": "src:arc-01",
+      "label": "ARC-01 (fictional plan record)",
+      "status": ["DEMO_OWNED"],
+      "textFields": { "recordType": "DEMO_OWNED", "title": "DEMO_OWNED", "proposalStatus": "DEMO_OWNED", "summary": "DEMO_OWNED", "notes": "DEMO_OWNED" },
+      "media": "NONE"
+    },
+    {
+      "sourceId": "src:arc-02",
+      "label": "ARC-02 (fictional ledger record)",
+      "status": ["DEMO_OWNED"],
+      "textFields": { "recordType": "DEMO_OWNED", "title": "DEMO_OWNED", "serviceStatus": "DEMO_OWNED", "summary": "DEMO_OWNED", "notes": "DEMO_OWNED" },
+      "media": "NONE"
+    },
+    {
+      "sourceId": "src:arc-03",
+      "label": "ARC-03 (fictional photograph card)",
+      "status": ["DEMO_OWNED"],
+      "textFields": { "title": "DEMO_OWNED", "description": "UNKNOWN" },
+      "media": "PUBLIC_DOMAIN"
+    },
+    {
+      "sourceId": "src:arc-r1",
+      "label": "ARC-R1 (restricted fictional commentary)",
+      "status": ["RESTRICTED"],
+      "textFields": { "title": "RESTRICTED", "commentary": "RESTRICTED" },
+      "media": "NONE"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "editorialVersion": "demo-editorial-0.1",
+  "fixtureId": "exh-acc-demo-editorial-v1",
+  "language": "ko",
+  "note": "Fixed fictional editorial template for the D2-V1B museum case. Authorship: written as static fixture text by the Kiro coding agent (Claude Opus 5.5) during the D2-V1B development session, from the learning objective suggested in the user's request. It is not the output of a runtime model call, no model API request was made for it, and no human has reviewed it. Not historical fact. A demo review of it is not curator approval.",
+  "learningGoal": "계획된 박물관 활동과, 그 활동이 실제로 일어났음을 따로 기록한 근거를 구분한다.",
+  "sourceRefs": [
+    { "sourceRefId": "ref-exh11-status", "sourceId": "src:exh-11", "field": "exhibitionStatus", "label": "EXH-11 전시 계획서 · exhibitionStatus 항목" },
+    { "sourceRefId": "ref-acc24-status", "sourceId": "src:acc-24", "field": "accessionStatus", "label": "ACC-24 입수 등록부 · accessionStatus 항목" }
+  ],
+  "questions": [
+    {
+      "questionId": "Q1",
+      "text": "전시 계획서(EXH-11)에 적힌 전시 상태만으로 1932년 전시가 실제로 열렸다고 결론지을 수 있나요?",
+      "sourceRefIds": ["ref-exh11-status", "ref-acc24-status"],
+      "dependsOn": ["ref-exh11-status"],
+      "options": [
+        { "choiceId": "Q1-A", "stance": "RECORDED_VALUE", "template": "원문 기록: 계획서의 exhibitionStatus 값은 {ref-exh11-status}이다" },
+        { "choiceId": "Q1-B", "stance": "INFERENCE", "template": "추론: 계획서가 있으니 전시가 실제로 열렸을 것이다" },
+        { "choiceId": "Q1-C", "stance": "WITHHOLD_JUDGEMENT", "template": "판단 보류: 전시가 열렸는지는 개최를 따로 기록한 자료가 있어야 알 수 있다" }
+      ]
+    },
+    {
+      "questionId": "Q2",
+      "text": "물품 OBJ-7731이 박물관에 들어왔다는 근거로 어느 기록을 쓸 수 있고, 그 기록에는 무엇이 적혀 있나요?",
+      "sourceRefIds": ["ref-exh11-status", "ref-acc24-status"],
+      "dependsOn": ["ref-acc24-status"],
+      "options": [
+        { "choiceId": "Q2-A", "stance": "RECORDED_VALUE", "template": "원문 기록: 입수 등록부의 accessionStatus 값은 {ref-acc24-status}이다" },
+        { "choiceId": "Q2-B", "stance": "INFERENCE", "template": "추론: 전시 계획서에 실렸으니 박물관 소장품이었을 것이다" },
+        { "choiceId": "Q2-C", "stance": "WITHHOLD_JUDGEMENT", "template": "판단 보류: 계획서만으로는 알 수 없고, 입수 등록부를 따로 확인해야 한다" }
+      ]
+    }
+  ]
+}

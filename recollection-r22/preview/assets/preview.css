@@ -1,0 +1,26 @@
+/* Small additions to the unchanged R2.2 app.css for the English review preview. */
+main { padding-top: 0; }
+header h1 { margin-top: 0; }
+.trust { background: var(--review-bg); border: 2px solid var(--review-ink); color: var(--review-ink); }
+.trust-head { font-weight: 800; margin: 0 0 .3rem; }
+.trust-list { margin: 0; padding-left: 1.2rem; font-size: .95rem; }
+.trust-list li { margin: .15rem 0; }
+.lead { font-size: 1.1rem; font-weight: 600; }
+.doc-title { font-weight: 700; margin: 0 0 .3rem; }
+.label-line { font-size: .82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; margin: .6rem 0 .15rem; }
+.translation { margin: 0; white-space: pre-line; }
+.tag { white-space: nowrap; display: inline-block; }
+.orig-title { margin: 0 0 .2rem; color: var(--muted); }
+.orig-line { color: var(--muted); font-size: .92rem; margin: .2rem 0; }
+.orig-line.block { display: block; font-weight: 400; }
+.label-inline { font-weight: 700; }
+.question-en { font-size: 1.15rem; }
+h4 { font-size: .95rem; margin: .7rem 0 .2rem; }
+mark { cursor: default; }
+mark.flash { outline: 3px solid var(--focus); outline-offset: 2px; background: #ffd23f; }
+.flagged { background: var(--block-bg); color: var(--block-ink); text-decoration: underline dashed; }
+.judge { margin-top: .6rem; }
+.result { margin-top: .5rem; }
+.explain { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); padding: .4rem .7rem; margin-top: .4rem; }
+.radio-row label { font-weight: 400; font-size: .97rem; }
+@media (max-width: 600px) { body { font-size: 15px; } .question-en { font-size: 1.05rem; } }

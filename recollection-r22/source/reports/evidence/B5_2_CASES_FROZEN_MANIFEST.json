@@ -1,0 +1,14 @@
+{
+  "manifestVersion": "b5.2-frozen-1",
+  "purpose": "32 preregistered B5.2 cases (35_PLANS section 5) frozen before the adapter existed. Public developer regression cases, not a blind evaluation.",
+  "files": {
+    "tests/fixtures/b5_2/cases.json": "79bc2243bd03b240e11b9a1f45605e5b900e9b2b36de66da197855b34aa44629",
+    "tests/fixtures/b5_2/arc-preview.json": "30cbd7c0eec1081c03d19e879ebea6f748be4bc6df627e8b8a5dccf4ce0b7925",
+    "tests/fixtures/b5_2/arc-demo.json": "15f108c6c9cfe86d2cd11f2989c1935c3be7734ca9c664bacbc8af5f63b87c60",
+    "tests/fixtures/b5_2/arc-snapshot-v1.json": "16e226138092141fb2576a79b4814422e395bd6ecc2d691a83e6f49516222692",
+    "tests/fixtures/b5_2/arc-register-v1.json": "f94208c989e0fb6b516e29411952f65b16e5ea1f0d554e69a0e180e7ffe4f1b5",
+    "tests/helpers/b5_2-cases.ts": "b8c50b970a116ffc5e444b41badda5a34c585d9a81eb2602c06ebe9d10f00f76",
+    "tests/b5_2/cases.test.ts": "31642ec14872a788df1eb29fe16bf6767fc4f2dda05678448cd86342274b19bc",
+    "tests/b5_2/frozen-cases.test.ts": "c91d8b8e56fd80e134d2c77e98aee00e5304b744d33f1ce6d3a5f751f9eb8085"
+  }
+}

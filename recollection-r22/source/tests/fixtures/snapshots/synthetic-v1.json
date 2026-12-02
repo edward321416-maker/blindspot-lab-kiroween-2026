@@ -1,0 +1,86 @@
+{
+  "snapshotVersion": "0.2",
+  "snapshotId": "snap:synthetic-v1",
+  "assets": [
+    {
+      "id": "src:syn-signal-box",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:syn-signal-box",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "CC0-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-17T00:00:00Z",
+      "attribution": "Synthetic fixture authored for Re:Collection D1-BUILD tests",
+      "content": {
+        "title": "Synthetic Signal Box SX-1",
+        "date": "c. 1850 (fictional)",
+        "description": "A fictional wooden signal box made for software tests. It is believed to be one of two prototypes.",
+        "notes": "No real object corresponds to this record."
+      },
+      "sha256": "e2c12a1c39b42e1d69ace74e679790831e5fafc4a3ff16da240a4a016eacc832"
+    },
+    {
+      "id": "src:syn-ledger-card",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:syn-ledger-card",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "CC0-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-17T00:00:00Z",
+      "attribution": "Synthetic fixture authored for Re:Collection D1-BUILD tests",
+      "content": {
+        "title": "Synthetic Ledger Card LC-2",
+        "date": "1871 (fictional)",
+        "description": "A fictional ledger card that records one shipment. Its maker is not recorded.",
+        "notes": "No real object corresponds to this record."
+      },
+      "sha256": "bd80ef655eed4fd8a0147a91f8c4fe34927813c20d41859ab18c3ccfa039d211"
+    },
+    {
+      "id": "src:syn-code-table",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:syn-code-table",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "CC0-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-17T00:00:00Z",
+      "attribution": "Synthetic fixture authored for Re:Collection D1-BUILD tests",
+      "content": {
+        "title": "SYN-SIGNAL-1 code table",
+        "description": "An invented code table used only for tests. It is not a historical telegraph code.",
+        "table": "A=-*- B=* C=-- D=*-* E=- F=** G=-** H=*--"
+      },
+      "sha256": "847317e38685aeabdd80aa4998ee4072eea70c224013bfad6209fb8ec3f2d124"
+    },
+    {
+      "id": "src:syn-restricted-card",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:syn-restricted-card",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "NoC-US",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-17T00:00:00Z",
+      "attribution": "Synthetic fixture authored for Re:Collection D1-BUILD tests",
+      "content": {
+        "title": "Synthetic Restricted Card",
+        "notes": "Rights test fixture."
+      },
+      "sha256": "7399af7707215cf7a370e8be2caa5add7bfb32d51eb41173532106d40e25a7b2"
+    },
+    {
+      "id": "src:syn-unknown-rights",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:syn-unknown-rights",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "UNKNOWN",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-17T00:00:00Z",
+      "attribution": "Synthetic fixture authored for Re:Collection D1-BUILD tests",
+      "content": {
+        "title": "Synthetic Unknown-Rights Card",
+        "notes": "Rights test fixture."
+      },
+      "sha256": "1d34e57fb77fa221c52bd17a79de9545c13be6b7353a8139288d862f930e2967"
+    }
+  ]
+}

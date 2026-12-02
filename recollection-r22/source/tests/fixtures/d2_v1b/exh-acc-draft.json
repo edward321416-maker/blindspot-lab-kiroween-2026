@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "0.2",
+  "specId": "xs:exh-acc-draft",
+  "claims": [
+    {
+      "id": "clm:exh11-title",
+      "statement": "EXH-11 Lantern Gallery Exhibition Plan (fictional)",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:exh-11",
+      "locator": {
+        "field": "title",
+        "start": 0,
+        "end": 50,
+        "quoteSha256": "7db74c0588dbadc585afde0c478a24a178bd3a17c0b7e629561b1dc4e9ed295c"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:acc24-title",
+      "statement": "ACC-24 Accession Register Entry (fictional)",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:acc-24",
+      "locator": {
+        "field": "title",
+        "start": 0,
+        "end": 43,
+        "quoteSha256": "067ae69ff32a34073216128d901b220e114535898ed20df92c30e3d7cc9e0f0a"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:exh11-status",
+      "statement": "PROPOSED",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:exh-11",
+      "locator": {
+        "field": "exhibitionStatus",
+        "start": 0,
+        "end": 8,
+        "quoteSha256": "1b3cf49ea2fecde87448f4ddd1aa0922105f552a8c3b5ece449ba83d813bf2d7"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:acc24-status",
+      "statement": "ACCESSIONED",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:acc-24",
+      "locator": {
+        "field": "accessionStatus",
+        "start": 0,
+        "end": 11,
+        "quoteSha256": "a71eae0940f6ce76542c70d9f776fa07c838fbc4ab69c1041c7553cccc07e2aa"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:exh11-evidence",
+      "statement": "A fictional planning memo that proposes showing object OBJ-7731 in a lantern exhibition in 1932.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:exh-11",
+      "locator": {
+        "field": "evidenceText",
+        "start": 0,
+        "end": 96,
+        "quoteSha256": "fdf275a68606e9148107e6ad73f21a5e9ef81edaeded5213b54a29230dad3d04"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:acc24-evidence",
+      "statement": "A fictional accession register entry that records object OBJ-7731 as accessioned in 1935.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:acc-24",
+      "locator": {
+        "field": "evidenceText",
+        "start": 0,
+        "end": 89,
+        "quoteSha256": "67febb90db6d1bdc95b7630c42110c6337b19ec20faa51fc5c85afd0d4050a59"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:exhibition-held-unknown",
+      "statement": "The two records do not state whether the exhibition opened.",
+      "claimKind": "UNKNOWN",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:ownership-unknown",
+      "statement": "The plan does not state who owned the object.",
+      "claimKind": "UNKNOWN",
+      "status": "PROPOSED"
+    }
+  ],
+  "plan": {
+    "audience": {
+      "ageBand": "AGES_12_15",
+      "language": "en"
+    },
+    "learningObjective": {
+      "statement": "Learners separate a planned museum activity from independent evidence that it happened.",
+      "level": "ANALYZE"
+    },
+    "objects": [
+      "src:exh-11",
+      "src:acc-24"
+    ],
+    "allowedPrimitives": [
+      "info-panel@1",
+      "compare-cards@1",
+      "research-task@1"
+    ],
+    "refusals": []
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n_quotes",
+        "type": "info-panel@1",
+        "params": {
+          "heading": "Source quotes",
+          "claimIds": [
+            "clm:exh11-evidence",
+            "clm:acc24-evidence"
+          ]
+        }
+      },
+      {
+        "id": "n_cmp",
+        "type": "compare-cards@1",
+        "params": {
+          "leftSourceId": "src:exh-11",
+          "rightSourceId": "src:acc-24",
+          "rows": [
+            {
+              "label": "Title",
+              "leftClaimId": "clm:exh11-title",
+              "rightClaimId": "clm:acc24-title"
+            },
+            {
+              "label": "Status",
+              "leftClaimId": "clm:exh11-status",
+              "rightClaimId": "clm:acc24-status"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n_questions",
+        "type": "research-task@1",
+        "params": {
+          "questions": [
+            {
+              "text": "Does the plan record that the lantern exhibition actually opened?",
+              "unknownClaimId": "clm:exhibition-held-unknown"
+            },
+            {
+              "text": "Does the plan show that the museum owned object OBJ-7731?",
+              "unknownClaimId": "clm:ownership-unknown"
+            }
+          ],
+          "suggestedEvidence": [
+            "Exhibition opening notice",
+            "Gallery visitor book"
+          ]
+        }
+      }
+    ],
+    "edges": [],
+    "stateMachine": {
+      "states": [
+        "intro",
+        "explore",
+        "quoted",
+        "compared",
+        "complete"
+      ],
+      "initial": "intro",
+      "terminal": [
+        "complete"
+      ],
+      "transitions": [
+        {
+          "from": "intro",
+          "event": "user:start",
+          "to": "explore"
+        },
+        {
+          "from": "explore",
+          "event": "n_quotes.read",
+          "to": "quoted"
+        },
+        {
+          "from": "quoted",
+          "event": "n_cmp.compared",
+          "to": "compared"
+        },
+        {
+          "from": "compared",
+          "event": "n_questions.completed",
+          "to": "complete"
+        }
+      ]
+    }
+  }
+}

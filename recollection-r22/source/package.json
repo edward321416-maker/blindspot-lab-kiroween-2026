@@ -1,0 +1,33 @@
+{
+  "name": "recollection",
+  "version": "1.0.0-rc.2.authoring.1",
+  "private": true,
+  "type": "module",
+  "description": "Re:Collection: evidence-aware interactive experience builder for museum education (release candidate, synthetic data only).",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "evidence:b1": "node tools/b1-evidence.ts",
+    "evidence:b2": "node tools/b2-evidence.ts",
+    "evidence:b3": "node tools/b3-evidence.ts",
+    "evidence:b4": "node tools/b4-evidence.ts",
+    "evidence:b5.1": "node tools/b5_1-evidence.ts",
+    "evidence:b5.2": "node tools/b5_2-evidence.ts",
+    "viewer:start": "node tools/local-viewer/server.ts",
+    "viewer:qa": "node tools/local-viewer/browser-qa.ts",
+    "viewer:demo-qa": "node tools/local-viewer/demo-qa.ts",
+    "viewer:rights-qa": "node tools/local-viewer/rights-qa.ts",
+    "viewer:live-qa": "node tools/local-viewer/live-qa.ts",
+    "viewer:museum-qa": "node tools/local-viewer/museum-qa.ts",
+    "static:build": "node --disable-warning=ExperimentalWarning tools/static-build/build.ts",
+    "static:qa": "node --disable-warning=ExperimentalWarning tools/static-build/static-qa.ts",
+    "static:serve": "node tools/static-build/serve.ts",
+    "static:isolation-qa": "node --disable-warning=ExperimentalWarning tools/static-build/isolation-qa.ts",
+    "oracle:build": "python tools/oracle/build_oracle.py",
+    "authoring:start": "node --disable-warning=ExperimentalWarning authoring/server.ts --port 8790",
+    "authoring:live-eval": "node --disable-warning=ExperimentalWarning tools/authoring/live-eval.ts",
+    "authoring:e2e": "node --disable-warning=ExperimentalWarning tools/authoring/e2e-qa.ts"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "0.2",
+  "specId": "xs:synthetic-one-object-smoke",
+  "claims": [
+    {
+      "id": "clm:box-title",
+      "statement": "The record titles this object Synthetic Signal Box SX-1.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:syn-signal-box",
+      "locator": {
+        "field": "title",
+        "start": 0,
+        "end": 25,
+        "quoteSha256": "da2ce16b9aefc4775720f2d49881284b2185645436499c3fb1554956857e2b1f"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:box-hedge",
+      "statement": "The record says the box is believed to be one of two prototypes.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:syn-signal-box",
+      "locator": {
+        "field": "description",
+        "start": 55,
+        "end": 98,
+        "quoteSha256": "25986502a440424b57efcc5c520e844876ab3cd10cffb3d32ff9e42064625cc6"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:code-model",
+      "statement": "This activity uses SYN-SIGNAL-1, an invented code table. It does not reproduce any historical code.",
+      "claimKind": "EDUCATIONAL_MODEL",
+      "sourceId": "src:syn-code-table",
+      "status": "PROPOSED"
+    }
+  ],
+  "plan": {
+    "audience": {
+      "ageBand": "AGES_12_15",
+      "language": "en"
+    },
+    "learningObjective": {
+      "statement": "Smoke test: encode a short word with an invented code table.",
+      "level": "APPLY"
+    },
+    "objects": [
+      "src:syn-signal-box"
+    ],
+    "allowedPrimitives": [
+      "info-panel@1",
+      "sequence-encoder@1"
+    ],
+    "refusals": []
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n_info",
+        "type": "info-panel@1",
+        "params": {
+          "heading": "About this record",
+          "claimIds": [
+            "clm:box-title",
+            "clm:box-hedge",
+            "clm:code-model"
+          ]
+        }
+      },
+      {
+        "id": "n_enc",
+        "type": "sequence-encoder@1",
+        "params": {
+          "tableId": "syn-signal-1@1",
+          "tableSourceId": "src:syn-code-table",
+          "modelClaimId": "clm:code-model",
+          "maxInputLen": 8
+        }
+      }
+    ],
+    "edges": [],
+    "stateMachine": {
+      "states": [
+        "intro",
+        "explore",
+        "complete"
+      ],
+      "initial": "intro",
+      "terminal": [
+        "complete"
+      ],
+      "transitions": [
+        {
+          "from": "intro",
+          "event": "user:start",
+          "to": "explore"
+        },
+        {
+          "from": "explore",
+          "event": "n_enc.encoded",
+          "to": "complete"
+        }
+      ]
+    }
+  }
+}

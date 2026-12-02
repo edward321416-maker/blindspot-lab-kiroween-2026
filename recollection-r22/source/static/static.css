@@ -1,0 +1,8 @@
+/* R1 static judge build: only the fifth screen and the start-up failure notice. */
+#pv-status { font-weight: 700; margin: .4rem 0; }
+.judge-guide { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .75rem; margin: .6rem 0 0; background: var(--paper); max-width: 60rem; }
+.judge-guide summary { font-weight: 700; cursor: pointer; }
+.judge-guide ul.guide-steps { list-style: none; margin: .3rem 0; padding: 0; }
+.judge-guide li { margin: .2rem 0; }
+#pv-status[data-state="RIGHTS_WITHHELD"], #status[data-state="LOAD_FAILED"] { color: #7a1010; }
+.load-failed { border: 2px solid #7a1010; border-radius: 6px; padding: .6rem .8rem; background: #fde8e8; }

@@ -1,0 +1,32 @@
+{
+  "catalogVersion": "d2-v0-scenarios-1",
+  "sourceRevision": "c02ac7caee1eb163d5ed24b108605c6bb89f5cb0",
+  "note": "Trusted, system-owned synthetic scenarios for the D2-V0 local viewer. Fictional records only. Each change is declared with its expected before value and the recomputed asset hash.",
+  "fixtures": {
+    "snapshot": "tests/fixtures/b5_2/arc-snapshot-v1.json",
+    "register": "tests/fixtures/b5_2/arc-register-v1.json",
+    "specs": { "arc-preview": "tests/fixtures/b5_2/arc-preview.json", "arc-demo": "tests/fixtures/b5_2/arc-demo.json" }
+  },
+  "context": { "mode": "STANDARD", "language": "en", "ageBand": "AGES_12_15" },
+  "scripts": {
+    "PREVIEW": [{ "event": "user:start" }, { "node": "n_quotes" }, { "node": "n_cmp" }],
+    "DEMO": [{ "event": "user:start" }, { "node": "n_quotes" }, { "node": "n_cmp" }, { "node": "n_questions" }]
+  },
+  "scenarios": [
+    { "id": "BASELINE_QUOTE", "spec": "arc-preview", "script": "PREVIEW" },
+    { "id": "WITH_UNREVIEWED_QUESTIONS", "spec": "arc-demo", "script": "DEMO" },
+    {
+      "id": "DIRECT_FIELD_CHANGE", "spec": "arc-preview", "script": "PREVIEW",
+      "sourceChange": { "sourceId": "src:arc-02", "field": "serviceStatus", "from": "NOT_RECORDED", "to": "IN_SERVICE",
+        "assetSha256After": "17f34ef1da101f8e44b9f8cb2668a867480a783541faf2760b4a9f577690aaee" }
+    },
+    {
+      "id": "UNREFERENCED_FIELD_CHANGE", "spec": "arc-preview", "script": "PREVIEW",
+      "sourceChange": { "sourceId": "src:arc-02", "field": "notes", "from": "Fictional synthetic record. Not historical fact.",
+        "to": "Fictional synthetic record. Not historical fact. A second ledger page was added.",
+        "assetSha256After": "7dfdbda7bad5c8e59f5d80676465cc0619b168dd2122522f5487c05d8edd1cda" }
+    },
+    { "id": "REVOKE_RIGHTS", "spec": "arc-preview", "script": "PREVIEW", "rightsChange": { "sourceId": "src:arc-02", "history": ["DEMO_OWNED", "REVOKED"] } },
+    { "id": "RESTORE_RIGHTS", "spec": "arc-preview", "script": "PREVIEW", "rightsChange": { "sourceId": "src:arc-02", "history": ["DEMO_OWNED", "REVOKED", "DEMO_OWNED"] } }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "catalogVersion": "demo-cases-0.1",
+  "note": "Trusted, system-owned list of synthetic demo cases for /demo (D2-V1B, ADR-0012). Every case runs through the same B1-B5.2 chain, the same DemoEditorialReceipt v0.1 review gate and the same renderer. A case is data only: fictional records, a rights register, an experience spec, an untrusted draft spec, a fixed editorial template and the one source field the S04 change control may rewrite. Fictional records only, not historical fact.",
+  "defaultCaseId": "arc-archive-detective",
+  "cases": [
+    {
+      "caseId": "arc-archive-detective",
+      "createdForScenario": "D2_V1A_ARCHIVE_DETECTIVE",
+      "title": "ARC-01 계획서 · ARC-02 장부 (가상 항구 전차 기록)",
+      "intro": "가상의 계획서와 장부로, 계획에 적힌 값과 실제 운영 기록을 구분해 보는 탐구입니다.",
+      "authorship": "SYSTEM_OWNER_EDITORIAL_FIXTURE",
+      "fixtures": {
+        "snapshot": "tests/fixtures/b5_2/arc-snapshot-v1.json",
+        "register": "tests/fixtures/b5_2/arc-register-v1.json",
+        "previewSpec": "tests/fixtures/b5_2/arc-preview.json",
+        "draftSpec": "tests/fixtures/b5_2/arc-demo.json",
+        "editorial": "viewer/demo-editorial.json"
+      },
+      "script": "PREVIEW",
+      "intake": [
+        { "sourceId": "src:arc-01", "recordTypeField": "recordType", "statusField": "proposalStatus" },
+        { "sourceId": "src:arc-02", "recordTypeField": "recordType", "statusField": "serviceStatus" }
+      ],
+      "change": { "sourceId": "src:arc-02", "field": "serviceStatus", "claimId": "clm:arc02-status", "original": "NOT_RECORDED", "changed": "IN_SERVICE" },
+      "rightsSourceId": "src:arc-02"
+    },
+    {
+      "caseId": "exh-acc-museum",
+      "createdForScenario": "D2_V1B_EXHIBITION_ACCESSION",
+      "title": "EXH-11 전시 계획서 · ACC-24 입수 등록부 (가상 박물관 기록)",
+      "intro": "가상의 1932년 전시 계획서와 1935년 입수 등록부로, 계획된 활동과 그 일이 실제로 일어났다는 별도 기록을 구분해 보는 탐구입니다.",
+      "authorship": "DEVELOPER_SESSION_EDITORIAL_TEMPLATE",
+      "fixtures": {
+        "snapshot": "tests/fixtures/d2_v1b/exh-acc-snapshot-v1.json",
+        "register": "tests/fixtures/d2_v1b/exh-acc-register-v1.json",
+        "previewSpec": "tests/fixtures/d2_v1b/exh-acc-preview.json",
+        "draftSpec": "tests/fixtures/d2_v1b/exh-acc-draft.json",
+        "editorial": "viewer/demo-editorial-exh-acc.json"
+      },
+      "script": "PREVIEW",
+      "intake": [
+        { "sourceId": "src:exh-11", "recordTypeField": "documentType", "statusField": "exhibitionStatus" },
+        { "sourceId": "src:acc-24", "recordTypeField": "documentType", "statusField": "accessionStatus" }
+      ],
+      "change": { "sourceId": "src:acc-24", "field": "accessionStatus", "claimId": "clm:acc24-status", "original": "ACCESSIONED", "changed": "LOAN_ONLY" },
+      "rightsSourceId": "src:acc-24"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "0.2",
+  "specId": "xs:synthetic-two-object",
+  "claims": [
+    {
+      "id": "clm:box-title",
+      "statement": "The record titles this object Synthetic Signal Box SX-1.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:syn-signal-box",
+      "locator": {
+        "field": "title",
+        "start": 0,
+        "end": 25,
+        "quoteSha256": "da2ce16b9aefc4775720f2d49881284b2185645436499c3fb1554956857e2b1f"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:box-date",
+      "statement": "The record dates the signal box to c. 1850 (fictional).",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:syn-signal-box",
+      "locator": {
+        "field": "date",
+        "start": 0,
+        "end": 19,
+        "quoteSha256": "5272b0f5ca8d1d2f9c77abe530fc276c43f166d86a20e0a47219834ba53da673"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:box-hedge",
+      "statement": "The record says the box is believed to be one of two prototypes.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:syn-signal-box",
+      "locator": {
+        "field": "description",
+        "start": 55,
+        "end": 98,
+        "quoteSha256": "25986502a440424b57efcc5c520e844876ab3cd10cffb3d32ff9e42064625cc6"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:box-infer",
+      "statement": "Because two prototypes are mentioned, another version of the box may have existed.",
+      "claimKind": "INFERENCE",
+      "derivedFrom": [
+        "clm:box-hedge"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:card-title",
+      "statement": "The record titles this object Synthetic Ledger Card LC-2.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:syn-ledger-card",
+      "locator": {
+        "field": "title",
+        "start": 0,
+        "end": 26,
+        "quoteSha256": "5614715198ee8498cfe6f27c3da54acefbccda57318f7131459ec29fb72ba73f"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:card-date",
+      "statement": "The record dates the ledger card to 1871 (fictional).",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:syn-ledger-card",
+      "locator": {
+        "field": "date",
+        "start": 0,
+        "end": 16,
+        "quoteSha256": "05c68e5813c01d79917385a36820fa6315616781966ed624f3d3aa1fde228b2e"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:code-model",
+      "statement": "This activity uses SYN-SIGNAL-1, an invented code table. It does not reproduce any historical code.",
+      "claimKind": "EDUCATIONAL_MODEL",
+      "sourceId": "src:syn-code-table",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:card-maker-unknown",
+      "statement": "The record does not name the maker of the ledger card.",
+      "claimKind": "UNKNOWN",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:box-use-unknown",
+      "statement": "The record does not describe how the signal box was operated.",
+      "claimKind": "UNKNOWN",
+      "status": "PROPOSED"
+    }
+  ],
+  "plan": {
+    "audience": {
+      "ageBand": "AGES_12_15",
+      "language": "en"
+    },
+    "learningObjective": {
+      "statement": "Learners compare what two records document and separate recorded facts from unknowns.",
+      "level": "ANALYZE"
+    },
+    "objects": [
+      "src:syn-signal-box",
+      "src:syn-ledger-card"
+    ],
+    "allowedPrimitives": [
+      "info-panel@1",
+      "compare-cards@1",
+      "sequence-encoder@1",
+      "research-task@1"
+    ],
+    "refusals": [
+      {
+        "requestedCapability": "Simulate how the signal box was operated",
+        "reasonCode": "MISSING_EVIDENCE",
+        "missingClaimIds": [
+          "clm:box-use-unknown"
+        ],
+        "safeAlternative": "Offer a research task about which evidence would show its operation."
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n_info",
+        "type": "info-panel@1",
+        "params": {
+          "heading": "What the records say",
+          "claimIds": [
+            "clm:box-title",
+            "clm:box-hedge",
+            "clm:box-infer",
+            "clm:code-model"
+          ]
+        }
+      },
+      {
+        "id": "n_enc",
+        "type": "sequence-encoder@1",
+        "params": {
+          "tableId": "syn-signal-1@1",
+          "tableSourceId": "src:syn-code-table",
+          "modelClaimId": "clm:code-model",
+          "maxInputLen": 12
+        }
+      },
+      {
+        "id": "n_cmp",
+        "type": "compare-cards@1",
+        "params": {
+          "leftSourceId": "src:syn-signal-box",
+          "rightSourceId": "src:syn-ledger-card",
+          "rows": [
+            {
+              "label": "Title",
+              "leftClaimId": "clm:box-title",
+              "rightClaimId": "clm:card-title"
+            },
+            {
+              "label": "Date",
+              "leftClaimId": "clm:box-date",
+              "rightClaimId": "clm:card-date"
+            },
+            {
+              "label": "Maker",
+              "leftClaimId": null,
+              "rightClaimId": "clm:card-maker-unknown"
+            }
+          ]
+        }
+      },
+      {
+        "id": "n_research",
+        "type": "research-task@1",
+        "params": {
+          "questions": [
+            {
+              "text": "What evidence would show how the signal box was operated?",
+              "unknownClaimId": "clm:box-use-unknown"
+            },
+            {
+              "text": "Where could the maker of the ledger card be documented?",
+              "unknownClaimId": "clm:card-maker-unknown"
+            }
+          ],
+          "suggestedEvidence": [
+            "Maker catalogue",
+            "Conservation report"
+          ]
+        }
+      }
+    ],
+    "edges": [],
+    "stateMachine": {
+      "states": [
+        "intro",
+        "explore",
+        "encoded",
+        "compared",
+        "complete"
+      ],
+      "initial": "intro",
+      "terminal": [
+        "complete"
+      ],
+      "transitions": [
+        {
+          "from": "intro",
+          "event": "user:start",
+          "to": "explore"
+        },
+        {
+          "from": "explore",
+          "event": "n_enc.encoded",
+          "to": "encoded"
+        },
+        {
+          "from": "encoded",
+          "event": "n_cmp.compared",
+          "to": "compared"
+        },
+        {
+          "from": "compared",
+          "event": "n_research.completed",
+          "to": "complete"
+        }
+      ]
+    }
+  }
+}

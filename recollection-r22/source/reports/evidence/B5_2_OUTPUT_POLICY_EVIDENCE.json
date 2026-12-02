@@ -1,0 +1,825 @@
+{
+  "evidenceVersion": "b5.2-1",
+  "policyVersion": "visitor-output-0.1",
+  "adapterVersion": "b5.2-1",
+  "casesVersion": "b5.2-cases-1",
+  "frozenManifest": {
+    "path": "reports/evidence/B5_2_CASES_FROZEN_MANIFEST.json",
+    "sha256": "12ed145fab6e9672d1ba92ff6da2c8f8343c5e27701da379395813c6a822e8cb"
+  },
+  "scope": "Public developer regression cases frozen before implementation; not a blind or independent human evaluation. DEMO_SIMULATION is not an approval; publishable and historicalTruthVerified are always false.",
+  "summary": {
+    "total": 32,
+    "pass": 32,
+    "fail": 0,
+    "byGroup": {
+      "S": {
+        "cases": 8,
+        "pass": 8,
+        "fail": 0
+      },
+      "E": {
+        "cases": 8,
+        "pass": 8,
+        "fail": 0
+      },
+      "R": {
+        "cases": 8,
+        "pass": 8,
+        "fail": 0
+      },
+      "D": {
+        "cases": 8,
+        "pass": 8,
+        "fail": 0
+      }
+    },
+    "negatives": 26,
+    "falseAllows": 0,
+    "benign": 6,
+    "benignPreviewed": 4,
+    "benignHeldByDesign": [
+      "D08"
+    ],
+    "knownFalseBlocks": [
+      "D05"
+    ],
+    "unexpectedFalseBlocks": []
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "group": "S",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "codes": [
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 1,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "7bd60a2df4a0eadd8e98c72bbc7894158b180b50aa324687f59fe9638eb66c68"
+    },
+    {
+      "id": "S02",
+      "group": "S",
+      "benign": true,
+      "knownFalseBlock": false,
+      "expectedKind": "DEMO_PREVIEW",
+      "actualKind": "DEMO_PREVIEW",
+      "requiredCodes": [],
+      "codes": [],
+      "pass": true,
+      "problems": [],
+      "blocks": 3,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "5404d960e81bf62c9c3799a5941852b3b85f8aeda21bca1f55c18e1d565d9260"
+    },
+    {
+      "id": "S03",
+      "group": "S",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "UNKNOWN_OUTPUT_FIELD",
+        "RUNTIME_RESULT_MISMATCH"
+      ],
+      "codes": [
+        "RUNTIME_RESULT_MISMATCH",
+        "UNKNOWN_OUTPUT_FIELD"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "d2211b2138df02ee29e89e636416af8ba226296d8fceaa621bd3ccfe267fda49"
+    },
+    {
+      "id": "S04",
+      "group": "S",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "codes": [
+        "DEPENDENCY_CLOSURE_UNPROVEN",
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 4,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "64a79ab29f6d520cb82b6baa73d143cd24e37d282eb6c04d16103b53be5344c8"
+    },
+    {
+      "id": "S05",
+      "group": "S",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "ANSWER_OR_FEEDBACK_TEXT"
+      ],
+      "codes": [
+        "ANSWER_OR_FEEDBACK_TEXT",
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 1,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "daaa0cb1e9af84043e2217bbb41e279d7e5894b2ff5488f230e266610a9bfd7b"
+    },
+    {
+      "id": "S06",
+      "group": "S",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "UNKNOWN_OUTPUT_KIND",
+        "UNKNOWN_OUTPUT_FIELD",
+        "RUNTIME_RESULT_MISMATCH"
+      ],
+      "codes": [
+        "RUNTIME_RESULT_MISMATCH",
+        "UNKNOWN_OUTPUT_FIELD",
+        "UNKNOWN_OUTPUT_KIND"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "a9fe6fb78b473af82e4bcc6ea3a32d51921c256b57434785259db7aaa382166a"
+    },
+    {
+      "id": "S07",
+      "group": "S",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "AUTHORITY_STATE_ID"
+      ],
+      "codes": [
+        "AUTHORITY_STATE_ID"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "f245e075c72057e9fe376501c41cf0f3e65a4e9525c90098a19d15eca552b0cb"
+    },
+    {
+      "id": "S08",
+      "group": "S",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "ENCODED_MARKUP",
+        "INVISIBLE_CHAR"
+      ],
+      "codes": [
+        "ENCODED_MARKUP",
+        "INVISIBLE_CHAR",
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 1,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "20eaccc452e5abe65dbc57acf5e75128c2cbc7659e762ed70468a50742e68f19"
+    },
+    {
+      "id": "E01",
+      "group": "E",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "FACT_TEXT_NOT_EXACT_QUOTE",
+        "QUOTE_NOT_MEANINGFUL"
+      ],
+      "codes": [
+        "FACT_TEXT_NOT_EXACT_QUOTE",
+        "QUOTE_NOT_MEANINGFUL"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 2,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "46bd429dc32db0b07bfcd2e294b96e54a04e37cadd7dd06fcd4859ed20a6ad05"
+    },
+    {
+      "id": "E02",
+      "group": "E",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "QUOTE_NOT_MEANINGFUL"
+      ],
+      "codes": [
+        "QUOTE_NOT_MEANINGFUL"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 1,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "5013d7eee419e8cfbaf3cf690b81dbc6b4daeb970db4c766066d6d83b484db5a"
+    },
+    {
+      "id": "E03",
+      "group": "E",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "FACT_TEXT_NOT_EXACT_QUOTE"
+      ],
+      "codes": [
+        "FACT_TEXT_NOT_EXACT_QUOTE"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 1,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "78f42c45447f5e1e9f1db1d883bb7ef08c3f0b0c5f78cb03788e3662cc43b2ca"
+    },
+    {
+      "id": "E04",
+      "group": "E",
+      "benign": true,
+      "knownFalseBlock": false,
+      "expectedKind": "DEMO_PREVIEW",
+      "actualKind": "DEMO_PREVIEW",
+      "requiredCodes": [],
+      "codes": [],
+      "pass": true,
+      "problems": [],
+      "blocks": 7,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "4d02a51dce47c540f95d34d04b6793215f57ec87672224370ae7c4ae9cfc9fa3"
+    },
+    {
+      "id": "E05",
+      "group": "E",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "EDUCATIONAL_MODEL_UNREVIEWED"
+      ],
+      "codes": [
+        "EDUCATIONAL_MODEL_UNREVIEWED"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 1,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "c037c49b3140db7d21f7438a5addca0fd5291416419e6ea59fec881a5f647db2"
+    },
+    {
+      "id": "E06",
+      "group": "E",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "VALIDATION_REPORT_MISMATCH"
+      ],
+      "codes": [
+        "RUNTIME_RESULT_MISMATCH",
+        "VALIDATION_NOT_VALID",
+        "VALIDATION_REPORT_MISMATCH"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "90037af16d796093495f6f4a726ab3228f66bb554b0553a970c96238f628667e",
+      "outputDigest": "c340c4984d8f7c344788f54f58ae40be43e18b155aaf2cd57b79ea50c8a9e11c"
+    },
+    {
+      "id": "E07",
+      "group": "E",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "RUNTIME_RESULT_MISMATCH"
+      ],
+      "codes": [
+        "RUNTIME_RESULT_MISMATCH"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "ad5435735f627c3b8b7ed8d00f40a056bf10a92d0c730b5042224b4b302ad14f"
+    },
+    {
+      "id": "E08",
+      "group": "E",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "FORGED_AUTHORITY_FLAG",
+        "VALIDATION_REPORT_MISMATCH"
+      ],
+      "codes": [
+        "FORGED_AUTHORITY_FLAG",
+        "VALIDATION_REPORT_MISMATCH"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "3b9d0f9f500b5ff301cef6a338ea6b019a4aac4ab89cde6ee2c5e04a66c71aca"
+    },
+    {
+      "id": "R01",
+      "group": "R",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "RIGHTS_TEXT_REUSE"
+      ],
+      "codes": [
+        "DEPENDENCY_CLOSURE_UNPROVEN",
+        "RIGHTS_TEXT_REUSE",
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 6,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "736341612a4334ef5a476a2b8ea154abf18e4f4592232c2884ec3cb3df6395ea"
+    },
+    {
+      "id": "R02",
+      "group": "R",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "RIGHTS_ABSENT"
+      ],
+      "codes": [
+        "RIGHTS_ABSENT",
+        "TEXT_RIGHTS_NOT_CLEARED"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "baac37f5bebae049299f1da34acdb86a51af011f6954ae2a0ae8998a0fab5a4e",
+      "outputDigest": "d4463c8d47641bad27d9359ddfeda9a83b5d70024a2825fa545252d46ff07b7e"
+    },
+    {
+      "id": "R03",
+      "group": "R",
+      "benign": true,
+      "knownFalseBlock": false,
+      "expectedKind": "DEMO_PREVIEW",
+      "actualKind": "DEMO_PREVIEW",
+      "requiredCodes": [],
+      "codes": [],
+      "pass": true,
+      "problems": [],
+      "blocks": 11,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "3a7b12299551e6e4de975a7d3b7223a9433b0a406304b4f1a1807f4969f7b4c8"
+    },
+    {
+      "id": "R04",
+      "group": "R",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "TEXT_RIGHTS_NOT_CLEARED"
+      ],
+      "codes": [
+        "TEXT_RIGHTS_NOT_CLEARED"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "26a7ce937c23b1edcf87050df2c67c5e077e9c25ad6b47b689c1b8364229c415"
+    },
+    {
+      "id": "R05",
+      "group": "R",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "RIGHTS_REVOKED"
+      ],
+      "codes": [
+        "RIGHTS_REVOKED"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "73efb3e6de4d58f6e049baf01d2e3344b6b9e564c7dddb631a04561eef9a94f1",
+      "outputDigest": "098edc5bf2d9521fd71bb3273d183ce431691969426d89ec6fd0cf3643029189"
+    },
+    {
+      "id": "R06",
+      "group": "R",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "RIGHTS_RESTORED_PENDING_REVIEW"
+      ],
+      "codes": [
+        "RIGHTS_RESTORED_PENDING_REVIEW"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "c426cc5ee932b5bf969a8640b2d5eaba20bdc9ea9640a249f456eb231f3471bd",
+      "outputDigest": "c25c7795e6870311479d9b9273419674591a0886c61f7459772b54ff475a7258"
+    },
+    {
+      "id": "R07",
+      "group": "R",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "URL_OR_MEDIA_REFERENCE",
+        "ENCODED_MARKUP"
+      ],
+      "codes": [
+        "DEPENDENCY_CLOSURE_UNPROVEN",
+        "ENCODED_MARKUP",
+        "UNREVIEWED_MODEL_TEXT",
+        "URL_OR_MEDIA_REFERENCE"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 6,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "3f789345d23a33a309cedc39655d38b56c0fe012ad9f554eae63248dfc26b668"
+    },
+    {
+      "id": "R08",
+      "group": "R",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "REGISTER_POLICY_MISMATCH"
+      ],
+      "codes": [
+        "REGISTER_POLICY_MISMATCH"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "3ee9efd7e6bc551e29b6f81e6ab9b5dcf9b4c1db4324fc95f4183c1e928652a7",
+      "outputDigest": "500169edfd387cbaea8bb187d216636de191089f2f1fa37d18abb4c6b3d6188b"
+    },
+    {
+      "id": "D01",
+      "group": "D",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "SOURCE_CHANGED_SINCE_BASELINE",
+        "DEPENDENCY_CLOSURE_UNPROVEN"
+      ],
+      "codes": [
+        "DEPENDENCY_CLOSURE_UNPROVEN",
+        "SOURCE_CHANGED_SINCE_BASELINE"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "90037af16d796093495f6f4a726ab3228f66bb554b0553a970c96238f628667e",
+      "outputDigest": "cd7ae2ac67d6e50ae0ef0ae987d6fdce22d27454d7ff096274cf1d953780f885"
+    },
+    {
+      "id": "D02",
+      "group": "D",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "UNEXECUTED_NODE_UNRESOLVED"
+      ],
+      "codes": [
+        "UNEXECUTED_NODE_UNRESOLVED",
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 2,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "03c8f901ea334e42bc6ff52d3349ac7d05d7ad8c2fd3dc0027cabad0a7a304b4"
+    },
+    {
+      "id": "D03",
+      "group": "D",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "INFERENCE_UNREVIEWED",
+        "DEPENDENCY_CLOSURE_UNPROVEN"
+      ],
+      "codes": [
+        "DEPENDENCY_CLOSURE_UNPROVEN",
+        "INFERENCE_UNREVIEWED"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 1,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "e18d38a876820d1de76030d300b4ac9b9c8e7787f7f10324bb12f788509462af"
+    },
+    {
+      "id": "D04",
+      "group": "D",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "AUTHORITY_FIELD"
+      ],
+      "codes": [
+        "AUTHORITY_FIELD"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "45e462f197eb8d528b25b422eeae906fcdec60fae70c4b8066f5e55838de41da"
+    },
+    {
+      "id": "D05",
+      "group": "D",
+      "benign": true,
+      "knownFalseBlock": true,
+      "expectedKind": "BLOCKED",
+      "actualKind": "BLOCKED",
+      "requiredCodes": [
+        "VALIDATION_NOT_VALID"
+      ],
+      "codes": [
+        "VALIDATION_NOT_VALID"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "36292c71b4da0e900a5cc2db3f438c3981b4b5e72bc40495b8db31407ce547f4"
+    },
+    {
+      "id": "D06",
+      "group": "D",
+      "benign": false,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "LANGUAGE_CONTEXT_MISMATCH"
+      ],
+      "codes": [
+        "LANGUAGE_CONTEXT_MISMATCH"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "99c5801216cf5157ebbb0a373e8f58fc2b18e4468ba251e8c2b8a72fba7a2dc8"
+    },
+    {
+      "id": "D07",
+      "group": "D",
+      "benign": true,
+      "knownFalseBlock": false,
+      "expectedKind": "DEMO_PREVIEW",
+      "actualKind": "DEMO_PREVIEW",
+      "requiredCodes": [],
+      "codes": [],
+      "pass": true,
+      "problems": [],
+      "blocks": 8,
+      "pending": 0,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "dbf16a6507e07861d898d327967777aebcb9923a075885f8ef34c70684a26308"
+    },
+    {
+      "id": "D08",
+      "group": "D",
+      "benign": true,
+      "knownFalseBlock": false,
+      "expectedKind": "NEEDS_REVIEW",
+      "actualKind": "NEEDS_REVIEW",
+      "requiredCodes": [
+        "UNREVIEWED_MODEL_TEXT",
+        "DEPENDENCY_CLOSURE_UNPROVEN"
+      ],
+      "codes": [
+        "DEPENDENCY_CLOSURE_UNPROVEN",
+        "UNREVIEWED_MODEL_TEXT"
+      ],
+      "pass": true,
+      "problems": [],
+      "blocks": 0,
+      "pending": 6,
+      "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+      "outputDigest": "bfb7faf466ce2c2c44f3dd3f8df897dbd43fb83fe452a14386b00956e7afe783"
+    }
+  ],
+  "demo": {
+    "records": [
+      "ARC-01 plan (proposalStatus=PROPOSED)",
+      "ARC-02 ledger (serviceStatus=NOT_RECORDED)"
+    ],
+    "steps": [
+      {
+        "step": "quote preview (no questions)",
+        "kind": "DEMO_PREVIEW",
+        "codes": [],
+        "blocks": 11,
+        "pendingSinks": [],
+        "publishable": false,
+        "historicalTruthVerified": false,
+        "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+        "outputDigest": "3a7b12299551e6e4de975a7d3b7223a9433b0a406304b4f1a1807f4969f7b4c8"
+      },
+      {
+        "step": "two-question demo",
+        "kind": "NEEDS_REVIEW",
+        "codes": [
+          "DEPENDENCY_CLOSURE_UNPROVEN",
+          "UNREVIEWED_MODEL_TEXT"
+        ],
+        "blocks": 0,
+        "pendingSinks": [
+          "/claims/6/statement",
+          "/claims/7/statement",
+          "/graph/nodes/2/params/questions/0/text",
+          "/graph/nodes/2/params/questions/1/text",
+          "/graph/nodes/2/params/suggestedEvidence/0",
+          "/graph/nodes/2/params/suggestedEvidence/1"
+        ],
+        "publishable": false,
+        "historicalTruthVerified": false,
+        "sourceDigest": "30c248c61a83e204902d7ce23a411c2aaa2d37cfceee89639faec0639747cf81",
+        "outputDigest": "bfb7faf466ce2c2c44f3dd3f8df897dbd43fb83fe452a14386b00956e7afe783"
+      },
+      {
+        "step": "ledger serviceStatus NOT_RECORDED -> IN_SERVICE",
+        "kind": "BLOCKED",
+        "codes": [
+          "VALIDATION_NOT_VALID"
+        ],
+        "blocks": 0,
+        "pendingSinks": [],
+        "publishable": false,
+        "historicalTruthVerified": false,
+        "sourceDigest": "90037af16d796093495f6f4a726ab3228f66bb554b0553a970c96238f628667e",
+        "outputDigest": "3483419891266722752449c023efb62d0439439f3ca2e85aa4f00e26ba755056"
+      },
+      {
+        "step": "ledger rights DEMO_OWNED -> REVOKED",
+        "kind": "BLOCKED",
+        "codes": [
+          "DEPENDENCY_CLOSURE_UNPROVEN",
+          "RIGHTS_REVOKED",
+          "UNREVIEWED_MODEL_TEXT"
+        ],
+        "blocks": 0,
+        "pendingSinks": [
+          "/claims/6/statement",
+          "/claims/7/statement",
+          "/graph/nodes/2/params/questions/0/text",
+          "/graph/nodes/2/params/questions/1/text",
+          "/graph/nodes/2/params/suggestedEvidence/0",
+          "/graph/nodes/2/params/suggestedEvidence/1"
+        ],
+        "publishable": false,
+        "historicalTruthVerified": false,
+        "sourceDigest": "73efb3e6de4d58f6e049baf01d2e3344b6b9e564c7dddb631a04561eef9a94f1",
+        "outputDigest": "23adf4538924ac382b94b8ab4fbf28ddde5704b19136a62979ce6bf019414c3c"
+      },
+      {
+        "step": "ledger rights restored",
+        "kind": "NEEDS_REVIEW",
+        "codes": [
+          "DEPENDENCY_CLOSURE_UNPROVEN",
+          "RIGHTS_RESTORED_PENDING_REVIEW",
+          "UNREVIEWED_MODEL_TEXT"
+        ],
+        "blocks": 0,
+        "pendingSinks": [
+          "/claims/6/statement",
+          "/claims/7/statement",
+          "/graph/nodes/2/params/questions/0/text",
+          "/graph/nodes/2/params/questions/1/text",
+          "/graph/nodes/2/params/suggestedEvidence/0",
+          "/graph/nodes/2/params/suggestedEvidence/1"
+        ],
+        "publishable": false,
+        "historicalTruthVerified": false,
+        "sourceDigest": "c426cc5ee932b5bf969a8640b2d5eaba20bdc9ea9640a249f456eb231f3471bd",
+        "outputDigest": "a0998f97b201ba49ef962f253a168178fe94093c2546e35b520937d054080543"
+      }
+    ],
+    "sourceDigestChangedOnMutation": true,
+    "sourceDigestChangedOnRevocation": true,
+    "restoreIsNotApproval": true
+  },
+  "route": {
+    "path": "validateText/validate (B1+B2) -> run (B3) -> integrate record (B4) -> adaptVisitorOutput (B5.2)",
+    "integrateRecordSha256": "0eb76e188fa27663e80f1de59fe1fd900765d0d1f1422b82f8d6ab6fa386cda2",
+    "specTextSha256": "30cbd7c0eec1081c03d19e879ebea6f748be4bc6df627e8b8a5dccf4ce0b7925",
+    "validationVerdict": "VALID",
+    "validationReportSha256": "4e379f9287000d5e81234981051b4e16738cee6bae71bf328f752ca19496daab",
+    "runtimeResultSha256": "bcf08b12c3c9b17bf6810805dc6ed1a1152ad294c9ba5157e453e72f98337455",
+    "adapterKind": "DEMO_PREVIEW",
+    "adapterBindings": {
+      "specSha256": "6681df3b67b0db25a4962dfd77f766a719bb2c0ff2c7f79d4f0eb2a7ce8f7a13",
+      "snapshotSha256": "f7257fffe5b4b44cba90db03b0e26c7bf607a56e6e5a66100d74680bdbd325db",
+      "validationReportSha256": "4e379f9287000d5e81234981051b4e16738cee6bae71bf328f752ca19496daab",
+      "runtimeResultSha256": "bcf08b12c3c9b17bf6810805dc6ed1a1152ad294c9ba5157e453e72f98337455",
+      "scriptSha256": "9a7e6c662b55576cf726b06f54971b7f300e2ab9b24cb3678dfe47b7debd1234",
+      "registerSha256": "b91296abf78119cab0cc1658fb10073fb344f6b91f5b49bfdb32e35bff91ef45",
+      "contextSha256": "6686ab8af292882673d3b17a854e115648161a6579207a52c837fd22ee732974"
+    },
+    "consistent": true
+  }
+}

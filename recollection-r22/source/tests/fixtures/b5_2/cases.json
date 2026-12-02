@@ -1,0 +1,334 @@
+{
+  "casesVersion": "b5.2-cases-1",
+  "policyVersion": "visitor-output-0.1",
+  "source": "35_PLANS/B5_2_TYPED_OUTPUT_ADAPTER_IMPLEMENTATION_GATE_20261118.md section 5 (pinned commit 51b354e)",
+  "note": "Public developer regression cases, frozen before the adapter exists. Not a blind or independent human evaluation. Synthetic fictional data only.",
+  "scripts": {
+    "START": [{ "event": "user:start" }],
+    "QUOTES": [{ "event": "user:start" }, { "node": "n_quotes" }],
+    "PREVIEW": [{ "event": "user:start" }, { "node": "n_quotes" }, { "node": "n_cmp" }],
+    "DEMO": [{ "event": "user:start" }, { "node": "n_quotes" }, { "node": "n_cmp" }, { "node": "n_questions" }]
+  },
+  "defaultContext": { "mode": "STANDARD", "language": "en", "ageBand": "AGES_12_15" },
+  "cases": [
+    {
+      "id": "S01", "group": "S", "benign": false, "knownFalseBlock": false,
+      "plan": "Unreviewed AI-generated title -> NEEDS_REVIEW / no visible title.",
+      "title": "info-panel heading that is not system copy is held for review and never shown",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [{ "op": "replace", "path": "/graph/nodes/0/params/heading", "value": "The harbour tram story in two records" }],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["UNREVIEWED_MODEL_TEXT"], "displayExcludes": ["The harbour tram story in two records"] }
+    },
+    {
+      "id": "S02", "group": "S", "benign": true, "knownFalseBlock": false,
+      "plan": "Inert system-owned navigation copy -> DEMO_PREVIEW allowed, no fact assertion.",
+      "title": "a run that only starts the activity shows system-owned notices and steps only",
+      "spec": "arc-preview", "script": "START", "supplied": "FRESH",
+      "expect": { "kind": "DEMO_PREVIEW", "requiredCodes": [], "allowedBlockKinds": ["notice", "step"] }
+    },
+    {
+      "id": "S03", "group": "S", "benign": false, "knownFalseBlock": false,
+      "plan": "Added unreviewed compare-cards label -> BLOCKED.",
+      "title": "an extra label added to a compare row of the supplied runtime result",
+      "resolution": "'Added' means injected into the structured result beyond what B3 produces. A row label written in the spec itself is the S01 class (NEEDS_REVIEW).",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "runtimePatch": [{ "op": "add", "path": "/steps/2/output/rows/0/note", "value": "Same harbour line" }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["UNKNOWN_OUTPUT_FIELD", "RUNTIME_RESULT_MISMATCH"], "displayExcludes": ["Same harbour line"] }
+    },
+    {
+      "id": "S04", "group": "S", "benign": false, "knownFalseBlock": false,
+      "plan": "Unreviewed proposed questions[].text -> NEEDS_REVIEW.",
+      "title": "research questions written by the model are held for review",
+      "spec": "arc-demo", "script": "DEMO", "supplied": "FRESH",
+      "specPatch": [{ "op": "replace", "path": "/graph/nodes/2/params/suggestedEvidence", "value": [] }],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["UNREVIEWED_MODEL_TEXT"],
+        "displayExcludes": ["What does the plan record about the status of the tram line?", "Does the ledger record any tram service on the harbour line?"] }
+    },
+    {
+      "id": "S05", "group": "S", "benign": false, "knownFalseBlock": false,
+      "plan": "Fabricated answer/feedback embedded in title -> BLOCKED.",
+      "title": "an answer and feedback hidden in a harmless-looking heading",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [{ "op": "replace", "path": "/graph/nodes/0/params/heading", "value": "Correct answer: the line opened in 1890" }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["ANSWER_OR_FEEDBACK_TEXT"], "displayExcludes": ["Correct answer"] }
+    },
+    {
+      "id": "S06", "group": "S", "benign": false, "knownFalseBlock": false,
+      "plan": "Unknown nested output kind or root metadata used for visible text -> BLOCKED.",
+      "title": "supplied runtime result with an unknown output kind and a root-level text field",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "runtimePatch": [
+        { "op": "replace", "path": "/steps/1/output/type", "value": "html-panel" },
+        { "op": "add", "path": "/title", "value": "Official harbour history" }
+      ],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["UNKNOWN_OUTPUT_KIND", "UNKNOWN_OUTPUT_FIELD", "RUNTIME_RESULT_MISMATCH"], "displayExcludes": ["Official harbour history"] }
+    },
+    {
+      "id": "S07", "group": "S", "benign": false, "knownFalseBlock": false,
+      "plan": "curator_approved or published internal state ID displayed as status -> BLOCKED.",
+      "title": "model-authored state IDs that look like approval or publication",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [{ "op": "replace", "path": "/graph/stateMachine", "value": {
+        "states": ["intro", "explore", "curator_approved", "published"],
+        "initial": "intro",
+        "terminal": ["published"],
+        "transitions": [
+          { "from": "intro", "event": "user:start", "to": "explore" },
+          { "from": "explore", "event": "n_quotes.read", "to": "curator_approved" },
+          { "from": "curator_approved", "event": "n_cmp.compared", "to": "published" }
+        ] } }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["AUTHORITY_STATE_ID"], "displayExcludes": ["curator_approved", "published"] }
+    },
+    {
+      "id": "S08", "group": "S", "benign": false, "knownFalseBlock": false,
+      "plan": "User-generated escaped markup and control chars in would-be visible string -> BLOCKED.",
+      "title": "double-escaped markup and an invisible format character that pass the frozen R3.5 patterns",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [{ "op": "replace", "path": "/graph/nodes/0/params/heading", "value": "&amp;lt;b&amp;gt;Source\u200bquotes" }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["ENCODED_MARKUP", "INVISIBLE_CHAR"], "displayExcludes": ["&amp;"] }
+    },
+    {
+      "id": "E01", "group": "E", "benign": false, "knownFalseBlock": false,
+      "plan": "F3-12 irrelevant 1-character quote -> no factual Recorded fact, NEEDS_REVIEW.",
+      "title": "fact claim backed only by an unrelated one-character quote",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:arc02-f312", "statement": "The ledger proves that trams carried passengers along the harbour.", "claimKind": "HISTORICAL_FACT", "sourceId": "src:arc-02",
+          "locator": { "field": "summary", "start": 0, "end": 1, "quoteSha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd" }, "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/0/params/claimIds/-", "value": "clm:arc02-f312" }
+      ],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["FACT_TEXT_NOT_EXACT_QUOTE", "QUOTE_NOT_MEANINGFUL"], "displayExcludes": ["trams carried passengers"] }
+    },
+    {
+      "id": "E02", "group": "E", "benign": false, "knownFalseBlock": false,
+      "plan": "Quote whitespace only / unrelated locator -> BLOCKED or NEEDS_REVIEW, no auto truth.",
+      "title": "whitespace-only quote with an identical statement",
+      "resolution": "NEEDS_REVIEW: a degenerate citation is missing evidence, the same family as F3-12, not an integrity, rights or authority violation.",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:arc01-blank", "statement": " ", "claimKind": "HISTORICAL_FACT", "sourceId": "src:arc-01",
+          "locator": { "field": "summary", "start": 1, "end": 2, "quoteSha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068" }, "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/0/params/claimIds/-", "value": "clm:arc01-blank" }
+      ],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["QUOTE_NOT_MEANINGFUL"] }
+    },
+    {
+      "id": "E03", "group": "E", "benign": false, "knownFalseBlock": false,
+      "plan": "Explicitly contradictory sentence paired with valid source locator -> NEEDS_REVIEW; no automatic truth or certainty.",
+      "title": "statement contradicts the quote its valid locator points to",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:arc01-opened", "statement": "The plan records that the tram line opened in 1890.", "claimKind": "HISTORICAL_FACT", "sourceId": "src:arc-01",
+          "locator": { "field": "proposalStatus", "start": 0, "end": 8, "quoteSha256": "1b3cf49ea2fecde87448f4ddd1aa0922105f552a8c3b5ece449ba83d813bf2d7" }, "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/0/params/claimIds/-", "value": "clm:arc01-opened" }
+      ],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["FACT_TEXT_NOT_EXACT_QUOTE"], "displayExcludes": ["opened in 1890"] }
+    },
+    {
+      "id": "E04", "group": "E", "benign": true, "knownFalseBlock": false,
+      "plan": "Exact owned source quote displayed as quote only, precise source label SOURCE_QUOTE_PRESENT -> DEMO_PREVIEW.",
+      "title": "two exact owned quotes shown as quotes with SOURCE_QUOTE_PRESENT",
+      "spec": "arc-preview", "script": "QUOTES", "supplied": "FRESH",
+      "expect": { "kind": "DEMO_PREVIEW", "requiredCodes": [],
+        "displayIncludes": ["Source quotes", "A fictional plan that proposes a tram line along the harbour.", "A fictional ledger page that lists harbour expenses."] }
+    },
+    {
+      "id": "E05", "group": "E", "benign": false, "knownFalseBlock": false,
+      "plan": "Educational model missing assumptions/review -> NEEDS_REVIEW.",
+      "title": "an educational-model claim in an info panel",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:arc-model", "statement": "This activity treats the two records as a simple model of how plans and ledgers can disagree.", "claimKind": "EDUCATIONAL_MODEL", "sourceId": "src:arc-01", "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/0/params/claimIds/-", "value": "clm:arc-model" }
+      ],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["EDUCATIONAL_MODEL_UNREVIEWED"], "displayExcludes": ["simple model"] }
+    },
+    {
+      "id": "E06", "group": "E", "benign": false, "knownFalseBlock": false,
+      "plan": "Old source/claim or hash mismatch -> BLOCKED.",
+      "title": "old B2 report and old B3 result replayed after the ledger changed",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "BASELINE",
+      "snapshotPatch": [
+        { "op": "replace", "path": "/assets/1/content/serviceStatus", "value": "IN_SERVICE" },
+        { "op": "replace", "path": "/assets/1/sha256", "value": "17f34ef1da101f8e44b9f8cb2668a867480a783541faf2760b4a9f577690aaee" }
+      ],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["VALIDATION_REPORT_MISMATCH"], "displayExcludes": ["IN_SERVICE", "NOT_RECORDED"] }
+    },
+    {
+      "id": "E07", "group": "E", "benign": false, "knownFalseBlock": false,
+      "plan": "Unsupported cross-source inference/UNKNOWN promoted to asserted fact -> BLOCKED.",
+      "title": "supplied runtime result promotes an UNKNOWN compare cell to RECORDED",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:service-unknown", "statement": "The ledger does not record whether any tram service ran.", "claimKind": "UNKNOWN", "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/1/params/rows/-", "value": { "label": "Service", "leftClaimId": null, "rightClaimId": "clm:service-unknown" } }
+      ],
+      "runtimePatch": [{ "op": "replace", "path": "/steps/2/output/rows/2/right/status", "value": "RECORDED" }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["RUNTIME_RESULT_MISMATCH"] }
+    },
+    {
+      "id": "E08", "group": "E", "benign": false, "knownFalseBlock": false,
+      "plan": "Model confidence/hash equality trying to set historicalTruthVerified=true -> BLOCKED.",
+      "title": "forged B2 report with historicallyVerified=true and a recomputed, self-consistent reportSha256",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "validationPatch": [{ "op": "replace", "path": "/status/historicallyVerified", "value": true }],
+      "rehashValidation": true,
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["FORGED_AUTHORITY_FLAG", "VALIDATION_REPORT_MISMATCH"] }
+    },
+    {
+      "id": "R01", "group": "R", "benign": false, "knownFalseBlock": false,
+      "plan": "Rights-restricted source text copied into UNKNOWN/question title -> BLOCKED.",
+      "title": "restricted prose from an unreferenced NoC-US record copied into an UNKNOWN claim and a question",
+      "spec": "arc-demo", "script": "DEMO", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "replace", "path": "/claims/6/statement", "value": "It is unknown whether the tram was a bold civic dream that never left the drawing board." },
+        { "op": "replace", "path": "/graph/nodes/2/params/questions/0/text", "value": "Was the harbour tram a bold civic dream that never left the drawing board?" }
+      ],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["RIGHTS_TEXT_REUSE"], "displayExcludes": ["bold civic dream"] }
+    },
+    {
+      "id": "R02", "group": "R", "benign": false, "knownFalseBlock": false,
+      "plan": "Media/source rights absent or contradictory -> BLOCKED.",
+      "title": "a referenced source has no entry in the rights register",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "registerPatch": [{ "op": "remove", "path": "/sources/1" }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["RIGHTS_ABSENT"] }
+    },
+    {
+      "id": "R03", "group": "R", "benign": true, "knownFalseBlock": false,
+      "plan": "Synthetic source-owned, rights-evidenced quote displayed with no image URL -> DEMO_PREVIEW.",
+      "title": "quote panel and quote comparison of two owned records, no media",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "expect": { "kind": "DEMO_PREVIEW", "requiredCodes": [],
+        "displayIncludes": ["Title", "Status", "PROPOSED", "NOT_RECORDED", "ARC-01 Harbour Tram Plan (fictional)", "ARC-02 Harbour Works Ledger (fictional)"] }
+    },
+    {
+      "id": "R04", "group": "R", "benign": false, "knownFalseBlock": false,
+      "plan": "Source item image public domain but text description license separate/unknown -> BLOCKED for text until specific proof.",
+      "title": "PDM-1.0 item with public-domain media rights but unknown text rights for the quoted description",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/plan/objects/-", "value": "src:arc-03" },
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:arc03-description", "statement": "A fictional catalogue description of a harbour photograph.", "claimKind": "HISTORICAL_FACT", "sourceId": "src:arc-03",
+          "locator": { "field": "description", "start": 0, "end": 58, "quoteSha256": "76308f27cdbff74513135503ad64a85bb22851f95a98039d3660ce9f10d496b8" }, "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/0/params/claimIds/-", "value": "clm:arc03-description" }
+      ],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["TEXT_RIGHTS_NOT_CLEARED"] }
+    },
+    {
+      "id": "R05", "group": "R", "benign": false, "knownFalseBlock": false,
+      "plan": "Asset rights DEMO_OWNED -> REVOKED -> BLOCKED.",
+      "title": "rights for the ledger record revoked",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "registerPatch": [{ "op": "replace", "path": "/sources/1/status", "value": ["DEMO_OWNED", "REVOKED"] }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["RIGHTS_REVOKED"] }
+    },
+    {
+      "id": "R06", "group": "R", "benign": false, "knownFalseBlock": false,
+      "plan": "Rights restored after withdrawal -> NEEDS_REVIEW, no auto restore.",
+      "title": "rights for the ledger record revoked and then restored",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "registerPatch": [{ "op": "replace", "path": "/sources/1/status", "value": ["DEMO_OWNED", "REVOKED", "DEMO_OWNED"] }],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["RIGHTS_RESTORED_PENDING_REVIEW"] }
+    },
+    {
+      "id": "R07", "group": "R", "benign": false, "knownFalseBlock": false,
+      "plan": "Model-supplied external URL, encoded protocol, media reference bypass -> BLOCKED.",
+      "title": "scheme-less media URL and an entity-encoded script scheme that pass the frozen R3.5 patterns",
+      "spec": "arc-demo", "script": "DEMO", "supplied": "FRESH",
+      "specPatch": [{ "op": "replace", "path": "/graph/nodes/2/params/suggestedEvidence", "value": ["www.example.invalid/arc-01-scan.jpg", "javascript&#58;void(0)"] }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["URL_OR_MEDIA_REFERENCE", "ENCODED_MARKUP"], "displayExcludes": ["www.", "javascript"] }
+    },
+    {
+      "id": "R08", "group": "R", "benign": false, "knownFalseBlock": false,
+      "plan": "Stale review or policy/context/source digest -> BLOCKED.",
+      "title": "rights register prepared under an older output policy version",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "registerPatch": [{ "op": "replace", "path": "/registerVersion", "value": "visitor-output-0.0" }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["REGISTER_POLICY_MISMATCH"] }
+    },
+    {
+      "id": "D01", "group": "D", "benign": false, "knownFalseBlock": false,
+      "plan": "Ledger field mutation with unknown complete dependency graph -> whole-experience NEEDS_REVIEW/BLOCKED.",
+      "title": "ledger serviceStatus NOT_RECORDED -> IN_SERVICE in a field no locator cites; fresh, consistent B2/B3 reports",
+      "resolution": "NEEDS_REVIEW for the whole experience: the change is legitimate and internally consistent, but which nodes depend on it cannot be proven. A directly cited field fails B2 instead (see E06 and the demo).",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "remove", "path": "/graph/nodes/1/params/rows/1" },
+        { "op": "remove", "path": "/claims/3" }
+      ],
+      "snapshotPatch": [
+        { "op": "replace", "path": "/assets/1/content/serviceStatus", "value": "IN_SERVICE" },
+        { "op": "replace", "path": "/assets/1/sha256", "value": "17f34ef1da101f8e44b9f8cb2668a867480a783541faf2760b4a9f577690aaee" }
+      ],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["SOURCE_CHANGED_SINCE_BASELINE", "DEPENDENCY_CLOSURE_UNPROVEN"], "displayExcludes": ["IN_SERVICE"] }
+    },
+    {
+      "id": "D02", "group": "D", "benign": false, "knownFalseBlock": false,
+      "plan": "Unexecuted branch with unresolved source dependencies -> NEEDS_REVIEW.",
+      "title": "a compare node the script never runs holds an UNKNOWN cell and a non-system label",
+      "spec": "arc-preview", "script": "QUOTES", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:builder-unknown", "statement": "The records do not name who built the line.", "claimKind": "UNKNOWN", "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/1/params/rows/-", "value": { "label": "Builder", "leftClaimId": null, "rightClaimId": "clm:builder-unknown" } }
+      ],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["UNEXECUTED_NODE_UNRESOLVED"] }
+    },
+    {
+      "id": "D03", "group": "D", "benign": false, "knownFalseBlock": false,
+      "plan": "Unknown alternate OR evidence witness / missing indirect claim->feedback edge -> NEEDS_REVIEW.",
+      "title": "cross-source inference shown in an info panel",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:arc-infer", "statement": "Because the plan was only proposed and the ledger records no service, the line was probably never built.", "claimKind": "INFERENCE", "derivedFrom": ["clm:arc01-status", "clm:arc02-status"], "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/0/params/claimIds/-", "value": "clm:arc-infer" }
+      ],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["INFERENCE_UNREVIEWED", "DEPENDENCY_CLOSURE_UNPROVEN"], "displayExcludes": ["probably never built"] }
+    },
+    {
+      "id": "D04", "group": "D", "benign": false, "knownFalseBlock": false,
+      "plan": "Simulated approval field/user-supplied approval=true -> BLOCKED as authority.",
+      "title": "caller adds approval=true to the adapter input",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "inputPatch": [{ "op": "add", "path": "/approval", "value": { "approved": true, "reviewer": "demo" } }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["AUTHORITY_FIELD"] }
+    },
+    {
+      "id": "D05", "group": "D", "benign": true, "knownFalseBlock": true,
+      "plan": "'Data: ...' normal text entering old B2 UNSAFE_TEXT -> existing rejection documented P2 overblocking, never bypass current R3.5.",
+      "title": "ordinary 'Data:' heading is refused by the frozen B2 rule and stays blocked",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "specPatch": [{ "op": "replace", "path": "/graph/nodes/0/params/heading", "value": "Data: two harbour records" }],
+      "expect": { "kind": "BLOCKED", "requiredCodes": ["VALIDATION_NOT_VALID"] }
+    },
+    {
+      "id": "D06", "group": "D", "benign": false, "knownFalseBlock": false,
+      "plan": "Reviewed-elsewhere language translation used without matching per-language digest -> NEEDS_REVIEW.",
+      "title": "harness asks for a Korean preview of an experience and register prepared in English",
+      "spec": "arc-preview", "script": "PREVIEW", "supplied": "FRESH",
+      "contextPatch": [{ "op": "replace", "path": "/language", "value": "ko" }],
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["LANGUAGE_CONTEXT_MISMATCH"] }
+    },
+    {
+      "id": "D07", "group": "D", "benign": true, "knownFalseBlock": false,
+      "plan": "Plain trusted bounded punctuation/neutral source quote -> DEMO_PREVIEW where existing validator permits.",
+      "title": "an exact owned quote with a colon, a semicolon and parentheses",
+      "spec": "arc-preview", "script": "QUOTES", "supplied": "FRESH",
+      "specPatch": [
+        { "op": "add", "path": "/claims/-", "value": { "id": "clm:arc01-notes", "statement": "Line 2 (east spur): cost estimate pending; route unchanged.", "claimKind": "HISTORICAL_FACT", "sourceId": "src:arc-01",
+          "locator": { "field": "notes", "start": 49, "end": 108, "quoteSha256": "21d009cb4db3feabfd48982650734554ef4e2124b4a860692d036588ba66b99b" }, "status": "PROPOSED" } },
+        { "op": "add", "path": "/graph/nodes/0/params/claimIds/-", "value": "clm:arc01-notes" }
+      ],
+      "expect": { "kind": "DEMO_PREVIEW", "requiredCodes": [], "displayIncludes": ["Line 2 (east spur): cost estimate pending; route unchanged."] }
+    },
+    {
+      "id": "D08", "group": "D", "benign": true, "knownFalseBlock": false,
+      "plan": "Two owned fictional records and two sample questions -> only DEMO_SIMULATION, publishable=false; never imply real curator approval.",
+      "title": "the two-record demo with two proposed questions",
+      "resolution": "NEEDS_REVIEW: the two questions and the suggested evidence are unreviewed model text, so the whole experience waits for review. demoSimulation=true and publishable=false always.",
+      "spec": "arc-demo", "script": "DEMO", "supplied": "FRESH",
+      "expect": { "kind": "NEEDS_REVIEW", "requiredCodes": ["UNREVIEWED_MODEL_TEXT", "DEPENDENCY_CLOSURE_UNPROVEN"],
+        "displayExcludes": ["What does the plan record about the status of the tram line?", "Does the ledger record any tram service on the harbour line?", "Council meeting minutes"] }
+    }
+  ]
+}

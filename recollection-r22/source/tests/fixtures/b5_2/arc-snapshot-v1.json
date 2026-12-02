@@ -1,0 +1,72 @@
+{
+  "snapshotVersion": "0.2",
+  "snapshotId": "snap:arc-demo-v1",
+  "assets": [
+    {
+      "id": "src:arc-01",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:arc-01",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "CC0-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-18T00:00:00Z",
+      "attribution": "Fictional synthetic record authored for Re:Collection B5.2 tests. Not historical fact.",
+      "content": {
+        "recordType": "PLAN",
+        "title": "ARC-01 Harbour Tram Plan (fictional)",
+        "proposalStatus": "PROPOSED",
+        "summary": "A fictional plan that proposes a tram line along the harbour. It does not say whether the line was built.",
+        "notes": "Fictional synthetic record. Not historical fact. Line 2 (east spur): cost estimate pending; route unchanged."
+      },
+      "sha256": "8c2645e83e224ea513de8a84095d5e4ac643196e92324dbd4620f75d7d8adb52"
+    },
+    {
+      "id": "src:arc-02",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:arc-02",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "CC0-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-18T00:00:00Z",
+      "attribution": "Fictional synthetic record authored for Re:Collection B5.2 tests. Not historical fact.",
+      "content": {
+        "recordType": "LEDGER",
+        "title": "ARC-02 Harbour Works Ledger (fictional)",
+        "serviceStatus": "NOT_RECORDED",
+        "summary": "A fictional ledger page that lists harbour expenses. It records no tram service.",
+        "notes": "Fictional synthetic record. Not historical fact."
+      },
+      "sha256": "dfe64936621272afa053579d927ffc27f1cc9cac896856a71f289d4f5c5744b0"
+    },
+    {
+      "id": "src:arc-03",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:arc-03",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "PDM-1.0",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-18T00:00:00Z",
+      "attribution": "Fictional synthetic record authored for Re:Collection B5.2 tests. Not historical fact.",
+      "content": {
+        "title": "ARC-03 Harbour Photograph Card (fictional)",
+        "description": "A fictional catalogue description of a harbour photograph. The licence of this text is not recorded."
+      },
+      "sha256": "3f8914fd9f8d754e90b7355e70503b3ec3b877c7f2fe4f53cda12b6e145e8f29"
+    },
+    {
+      "id": "src:arc-r1",
+      "provider": "SYNTHETIC_FIXTURE",
+      "canonicalUrl": "urn:recollection:synthetic:arc-r1",
+      "rightsUri": "urn:recollection:synthetic:test-input-only",
+      "license": "NoC-US",
+      "mediaType": "application/json",
+      "retrievedAt": "2026-11-18T00:00:00Z",
+      "attribution": "Fictional synthetic record authored for Re:Collection B5.2 tests. Not historical fact.",
+      "content": {
+        "title": "ARC-R1 Restricted Commentary (fictional)",
+        "commentary": "The harbour tram was a bold civic dream that never left the drawing board."
+      },
+      "sha256": "b31a1a692cda5cd43f699d4e89a23b5aa865a913628edbca72ddfdf12d858bdd"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "purpose": "Frozen B0 inputs. Any change requires an ADR in docs/decisions and an explicit manifest update.",
+  "generator": "tools/oracle/build_oracle.py",
+  "files": {
+    ".kiro/specs/recollection-d1-build/requirements.md": "80d78ea525f80c04676d538a2522a4cd7bcd0c188a023e78437e580fef4db90a",
+    ".kiro/specs/recollection-d1-build/design.md": "5e47b45e4bb9bc410f2f3af7322feab21df17b930c585b9ac7acb4d379a775c8",
+    "tools/oracle/build_oracle.py": "70417853cc73c95f5d7a948fec9454e0ec810296088f817547d8d4e3e9ce76ad",
+    "tests/fixtures/snapshots/synthetic-v1.json": "d45671e4ab340b6e879659629c1cd5eddc26a02249e2e42c3b2b2c0a4635a6df",
+    "tests/fixtures/specs/two-object.json": "19195d9a3604e4117431484d651e20a663306bb354f8e15023ecb138700e6c6e",
+    "tests/fixtures/specs/one-object.json": "d12e1d36998bf72446273c3ef79568efc3604930085723bda89e4258b9d28d88",
+    "tests/fixtures/oracle/validator-cases.json": "a68e92242a54e0e35d735d4de8bcca9d2c5bb68008cb7de83a9b4de3362f1b1d",
+    "tests/fixtures/oracle/runtime-cases.json": "2f07a6bda1cfb24159879bc2676f7c5ce433aa380d78a3338acbac86f43bca29",
+    "tests/fixtures/oracle/jcs-vectors.json": "b99c3e27d760869f0cd6a26602417c03d5e3767f0f4bc90d5b22951ef1d8d267"
+  }
+}

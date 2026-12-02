@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "0.2",
+  "specId": "xs:arc-preview",
+  "claims": [
+    {
+      "id": "clm:arc01-title",
+      "statement": "ARC-01 Harbour Tram Plan (fictional)",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:arc-01",
+      "locator": { "field": "title", "start": 0, "end": 36, "quoteSha256": "f37081204a617bef46087af00914a17422f3ab9a0b3bad3d933f92181f63c49b" },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:arc02-title",
+      "statement": "ARC-02 Harbour Works Ledger (fictional)",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:arc-02",
+      "locator": { "field": "title", "start": 0, "end": 39, "quoteSha256": "c71749f697b7622a908b2a682c87527b2c925f285d9746dc60411d10bce4623c" },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:arc01-status",
+      "statement": "PROPOSED",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:arc-01",
+      "locator": { "field": "proposalStatus", "start": 0, "end": 8, "quoteSha256": "1b3cf49ea2fecde87448f4ddd1aa0922105f552a8c3b5ece449ba83d813bf2d7" },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:arc02-status",
+      "statement": "NOT_RECORDED",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:arc-02",
+      "locator": { "field": "serviceStatus", "start": 0, "end": 12, "quoteSha256": "368a994bc02ffa66e42d267f626bd3085b6c90b2c6bf933e47c366944b5e773e" },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:arc01-summary",
+      "statement": "A fictional plan that proposes a tram line along the harbour.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:arc-01",
+      "locator": { "field": "summary", "start": 0, "end": 61, "quoteSha256": "4c83b38004151abf47a63128413753d0bda2f6a6cc5058f405dc3f064e8fe33c" },
+      "status": "PROPOSED"
+    },
+    {
+      "id": "clm:arc02-summary",
+      "statement": "A fictional ledger page that lists harbour expenses.",
+      "claimKind": "HISTORICAL_FACT",
+      "sourceId": "src:arc-02",
+      "locator": { "field": "summary", "start": 0, "end": 52, "quoteSha256": "1855da0cddd865460bb8af6705d1e01f46ebcf69ce500fc46871e5c4a3886b4d" },
+      "status": "PROPOSED"
+    }
+  ],
+  "plan": {
+    "audience": { "ageBand": "AGES_12_15", "language": "en" },
+    "learningObjective": { "statement": "Learners compare what two fictional records say about a proposed tram line.", "level": "ANALYZE" },
+    "objects": ["src:arc-01", "src:arc-02"],
+    "allowedPrimitives": ["info-panel@1", "compare-cards@1"],
+    "refusals": []
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n_quotes",
+        "type": "info-panel@1",
+        "params": { "heading": "Source quotes", "claimIds": ["clm:arc01-summary", "clm:arc02-summary"] }
+      },
+      {
+        "id": "n_cmp",
+        "type": "compare-cards@1",
+        "params": {
+          "leftSourceId": "src:arc-01",
+          "rightSourceId": "src:arc-02",
+          "rows": [
+            { "label": "Title", "leftClaimId": "clm:arc01-title", "rightClaimId": "clm:arc02-title" },
+            { "label": "Status", "leftClaimId": "clm:arc01-status", "rightClaimId": "clm:arc02-status" }
+          ]
+        }
+      }
+    ],
+    "edges": [],
+    "stateMachine": {
+      "states": ["intro", "explore", "quoted", "complete"],
+      "initial": "intro",
+      "terminal": ["complete"],
+      "transitions": [
+        { "from": "intro", "event": "user:start", "to": "explore" },
+        { "from": "explore", "event": "n_quotes.read", "to": "quoted" },
+        { "from": "quoted", "event": "n_cmp.compared", "to": "complete" }
+      ]
+    }
+  }
+}

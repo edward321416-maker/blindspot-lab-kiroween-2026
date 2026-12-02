@@ -1,0 +1,127 @@
+{
+  "stage": "B3",
+  "runtimeVersion": "b3-1",
+  "scope": "Restricted runtime: re-validates via B1/B2, four primitives, declarative script, structured data only.",
+  "limits": {
+    "maxSteps": 50,
+    "maxStepsBytes": 262144,
+    "historicallyVerified": false,
+    "publishable": false,
+    "typecheck": "TYPECHECK_NOT_RUN"
+  },
+  "summary": {
+    "cases": 6,
+    "pass": 6
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "mode": "STANDARD",
+      "scriptLength": 5,
+      "error": null,
+      "stateTrace": [
+        "intro",
+        "explore",
+        "explore",
+        "encoded",
+        "compared",
+        "complete"
+      ],
+      "terminalReached": true,
+      "firstErrorStep": null,
+      "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+      "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+      "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+      "resultSha256": "ec205f2a85a73a172d8e9d786c57490fbb8b01715bcaab18568f7635bfb76547",
+      "mismatches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "R02",
+      "mode": "STANDARD",
+      "scriptLength": 2,
+      "error": null,
+      "stateTrace": [
+        "intro",
+        "explore",
+        "explore"
+      ],
+      "terminalReached": false,
+      "firstErrorStep": 1,
+      "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+      "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+      "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+      "resultSha256": "f48d1320ff30d47ecf6b9eec8b0f65df726567fe8f451bac3b024a01a9090775",
+      "mismatches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "R03",
+      "mode": "STANDARD",
+      "scriptLength": 51,
+      "error": "STEP_LIMIT",
+      "stateTrace": [],
+      "terminalReached": false,
+      "firstErrorStep": null,
+      "specSha256": null,
+      "snapshotSha256": null,
+      "validationReportSha256": null,
+      "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "mismatches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "R04",
+      "mode": "UNIT_SMOKE",
+      "scriptLength": 2,
+      "error": null,
+      "stateTrace": [
+        "intro",
+        "explore",
+        "complete"
+      ],
+      "terminalReached": true,
+      "firstErrorStep": null,
+      "specSha256": "94619390917445d7fde3b3ddfb07378b8cfd1c50ba5d8349527bbe2c44ed7d6d",
+      "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+      "validationReportSha256": "7671e0d3be73dea1eac5c9f4837bf9672fedfd0b796bbbbe0847a7ad0b54e492",
+      "resultSha256": "9674ea57599620d2b600a9554ba362e1f26e1744a4ababba2cb94d9ae3798e7b",
+      "mismatches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "R05",
+      "mode": "STANDARD",
+      "scriptLength": 1,
+      "error": "RUNTIME_REFUSED_UNVALIDATED",
+      "stateTrace": [],
+      "terminalReached": false,
+      "firstErrorStep": null,
+      "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+      "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+      "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+      "resultSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "mismatches": [],
+      "result": "PASS"
+    },
+    {
+      "id": "R06",
+      "mode": "STANDARD",
+      "scriptLength": 2,
+      "error": null,
+      "stateTrace": [
+        "intro",
+        "explore",
+        "explore"
+      ],
+      "terminalReached": false,
+      "firstErrorStep": 1,
+      "specSha256": "eace298989efa2eb5a54588a53790f090b14a6e68eacbb75c73981eef098f356",
+      "snapshotSha256": "ce727446eaf9d57107ff2d968f9437a94a2ce07f13f6dd9a5d3b9f4a3f62e91f",
+      "validationReportSha256": "8e4282f3c3471a045221355f7b095f3af3ae50fdf6c85a48778663022f9ab091",
+      "resultSha256": "aa2a6d8d867296f6fca3d504abab19cc8ea9399165512c16f4ed0d30b983874e",
+      "mismatches": [],
+      "result": "PASS"
+    }
+  ]
+}
